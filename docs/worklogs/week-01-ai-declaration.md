@@ -33,12 +33,11 @@ nghiên cứu dịch vụ, thiết kế kiến trúc, vẽ sơ đồ, thiết l�
 - Bản nháp worklog, báo cáo tuần 1 (Word) và hướng dẫn tag/đặt tên.
 ```
 
-**Phần bạn đã sửa / hoàn thiện** *(điền lại bằng lời của bạn, chỉ ghi những gì đã làm thật)*:
+**Phần bạn đã sửa / hoàn thiện** :
 
 ```
 - Tự triển khai stack CloudFormation trên Learner Lab của tôi (tài khoản 471112863410, us-east-1): stack CREATE_COMPLETE, 19 tài nguyên.
 - Chạy 01_check_prereqs.sh (5 PASS), 03_verify_foundation.sh (33 PASS, 0 FAIL) và 04_smoke_test_ssm.sh (5 PASS; node Online sau 17 giây, Run Command Success, EC2 đã terminate).
 - Tự chụp ảnh minh chứng trên CloudShell và Console (CloudFormation, VPC, Security Group, S3, Parameter Store, CloudWatch, Cost Explorer) và kiểm tra chi phí.
 - Điền thông tin cá nhân (họ tên, MSSV, mã lớp, GitHub) và chỉnh sửa nội dung báo cáo.
-- [Bổ sung những gì bạn thực sự đã tự đọc/đối chiếu/sửa thêm, nếu có]
 ```
