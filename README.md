@@ -1,7 +1,7 @@
 # Bulk Server Configuration Management with AWS Systems Manager
 
 Dự án môn **Điện toán đám mây** – đợt 2, HK1 2026–2027 · Nhóm đề tài: **DevOps & IaC**
-**GVHD:** Huỳnh Xuân Phụng · **Sinh viên:** Trương Quang Huy – MSSV 24110229 (làm cá nhân)
+**GVHD:** TS. Huỳnh Xuân Phụng · **Sinh viên:** Trương Quang Huy – MSSV 24110229 (làm cá nhân)
 **Môi trường:** AWS Academy Learner Lab · Region `us-east-1` · `LabRole` / `LabInstanceProfile`
 
 > Thực hành quản lý một đội server **không cần SSH/RDP**: chạy lệnh từ xa (Run Command), duy trì cấu hình mong muốn (State Manager) và vá hệ điều hành (Patch Manager).
@@ -72,8 +72,8 @@ Chi tiết: [docs/guidelines/tagging-standards.md](docs/guidelines/tagging-stand
 git clone https://github.com/<github-user-cua-ban>/cloud-ssm-fleet-management.git
 cd cloud-ssm-fleet-management
 
-# 1) Điền thông tin cá nhân một lần (sửa tên, MSSV, GitHub user của bạn)
-./scripts/00_init_student_info.sh "Nguyen Van A" 24110000 github-username
+# 1) Điền thông tin cá nhân một lần 
+./scripts/00_init_student_info.sh "Trương Quang Huy" 24110229 huyqt0602
 
 # 2) Kiểm tra điều kiện Learner Lab  → chụp ảnh
 ./scripts/01_check_prereqs.sh
