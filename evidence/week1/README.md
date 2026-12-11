@@ -22,4 +22,3 @@ Lưu ảnh vào thư mục này với đúng tên dưới đây (ảnh tự ch�
 | 11 | `10_smoke_test_online.png` | Smoke test: node Online sau 17 s, Run Command Success, terminate |
 | 12 | `12a_ec2_no_instances.png`, `12b_cost_explorer.png` | Không còn EC2; Cost Explorer $0.00 |
 
-> Chưa có ảnh Fleet Manager (tùy chọn). Ảnh Cost Explorer có khoảng ngày kết thúc 30/11/2026, nên nên chụp lại sau 24 giờ với khoảng 01/12 → hiện tại.
