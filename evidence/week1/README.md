@@ -7,19 +7,19 @@
 
 Lưu ảnh vào thư mục này với đúng tên dưới đây (ảnh tự chụp, **không** dùng ảnh người khác).
 
-| # | Tên file | Nội dung cần chụp |
+| # | Tên file | Nội dung |
 | :-: | --- | --- |
-| 1 | `01_prereqs_cloudshell.png` | Kết quả `./scripts/01_check_prereqs.sh` (banner + LabRole/LabInstanceProfile + số EC2 ≤ 4) |
-| 2 | `02_cloudformation_stack.png` | CloudFormation → stack `ssmfleet-foundation` trạng thái `CREATE_COMPLETE` (tab Resources) |
-| 3 | `03_vpc_resource_map.png` | VPC → `fleetlab-vpc` → Resource map (2 subnet, route table, IGW, S3 endpoint) |
-| 4 | `04_security_group_no_inbound.png` | EC2 → Security Groups → `fleetlab-fleet-sg` → tab Inbound rules **trống**, tab Outbound 443/80 |
-| 5 | `05_s3_bucket.png` | S3 bucket `fleetlab-<MSSV>-<AccountId>` + 5 prefix; tab Properties (mã hóa, tags) và Permissions (Block public access) |
-| 6 | `06_parameter_store.png` | Systems Manager → Parameter Store → 4 tham số `/fleetlab/dev/*` |
-| 7 | `07_cloudwatch_log_groups.png` | CloudWatch → Log groups → 2 nhóm, retention 7 ngày |
-| 8 | `08_tags_resource_groups.png` | Resource Groups & Tag Editor (hoặc output bước 9 của script verify) cho `Project=SSMFleet` |
-| 9 | `09_verify_script_pass.png` | Kết quả `./scripts/03_verify_foundation.sh` – toàn bộ PASS |
-| 10 | `10_smoke_test_online.png` | `04_smoke_test_ssm.sh`: managed node **Online** + output Run Command (không SSH) |
-| 11 | `11_fleet_manager_online.png` | (nếu kịp) Systems Manager → Fleet Manager thấy node *Online* trong lúc smoke test |
-| 12 | `12_ec2_terminated_billing.png` | EC2 không còn instance chạy + Billing/Cost Explorer chi phí tuần 1 |
+| 1 | `01_prereqs_cloudshell.png` | `01_check_prereqs.sh`: banner + LabRole/LabInstanceProfile + EC2 ≤ 4 (5 PASS) |
+| 2 | `02a_deploy_script_output.png`, `02b_stack_outputs.png` | `02_deploy_foundation.sh`: stack tạo xong, 5 prefix S3, Outputs |
+| 3 | `02_cloudformation_stack.png` | CloudFormation: stack `ssmfleet-foundation` CREATE_COMPLETE (19 tài nguyên) |
+| 4 | `03_vpc_resource_map.png` | VPC `fleetlab-vpc` Resource map |
+| 5 | `04_security_group_no_inbound.png`, `04b_security_group_outbound.png` | SG: Inbound trống, Outbound 80/443 |
+| 6 | `05_s3_bucket_objects.png`, `05b_...tags_encryption.png`, `05c_...block_public_access.png`, `05d_...permissions_policy.png` | S3: 5 prefix, tags, SSE-S3, Block Public Access, bucket policy |
+| 7 | `06_parameter_store.png` | 4 tham số `/fleetlab/dev/*` |
+| 8 | `07_cloudwatch_log_groups.png` | 2 log group, retention 1 tuần |
+| 9 | `08_tags_resource_groups.png` | Bước 9 verify: 15 tài nguyên tag `Project=SSMFleet`, 33 PASS |
+| 10 | `09a_verify_script_part1.png`, `09b_verify_script_part2.png` | `03_verify_foundation.sh` toàn bộ PASS |
+| 11 | `10_smoke_test_online.png` | Smoke test: node Online sau 17 s, Run Command Success, terminate |
+| 12 | `12a_ec2_no_instances.png`, `12b_cost_explorer.png` | Không còn EC2; Cost Explorer $0.00 |
 
-> Mẹo: với ảnh 10, giữ cửa sổ CloudShell lúc script đang chạy để chụp được cả banner lẫn kết quả.
+> Chưa có ảnh Fleet Manager (tùy chọn). Ảnh Cost Explorer có khoảng ngày kết thúc 30/11/2026, nên nên chụp lại sau 24 giờ với khoảng 01/12 → hiện tại.

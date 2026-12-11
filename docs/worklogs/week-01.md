@@ -1,19 +1,12 @@
-<!--
-HƯỚNG DẪN: Đây là nội dung dán vào ô "Nội dung (hỗ trợ Markdown)" của form nộp báo cáo tuần.
-Các chỗ có [ ... ] là thông tin THỰC TẾ bạn phải tự điền/sửa (ngày, giờ, link commit, chi phí, sự cố gặp phải).
-Số giờ và ngày bên dưới là KẾ HOẠCH gợi ý (tổng 8.5h) - hãy sửa cho đúng với thời gian bạn thực sự làm.
-Xóa toàn bộ khối chú thích này trước khi nộp.
--->
-
 # BÁO CÁO TUẦN 1 – Bulk Server Configuration Management with Systems Manager
 
 - **Học phần:** Điện toán đám mây – đợt 2, HK1 2026–2027
-- **GVHD:** Huỳnh Xuân Phụng
-- **Sinh viên:** {{STUDENT_NAME}} – MSSV {{MSSV}} (làm cá nhân)
+- **GVHD:** TS. Huỳnh Xuân Phụng
+- **Sinh viên:** Trương Quang Huy – MSSV 24110229 (làm cá nhân)
 - **Nhóm đề tài:** DevOps & IaC
 - **Môi trường:** AWS Academy Learner Lab · Region `us-east-1` · dùng `LabRole` / `LabInstanceProfile`
-- **Repo Git:** https://github.com/{{GITHUB_USER}}/cloud-ssm-fleet-management
-- **Tuần:** 1 / 4 · **Thời gian:** [dd/mm/2026] – [dd/mm/2026]
+- **Repo Git:** https://github.com/huyqt0602/cloud-ssm-fleet-management
+- **Tuần:** 1 / 4 · **Thời gian:** 07/12/2026 – 13/12/2026
 
 ## 1. Mục tiêu tuần 1 (theo đề cương)
 
@@ -24,23 +17,23 @@ Xóa toàn bộ khối chú thích này trước khi nộp.
 | Nghiên cứu dịch vụ | Tài liệu nghiên cứu SSM (Run Command, State Manager, Patch Manager, Documents, Parameter Store), EC2, VPC, S3, CloudWatch, IAM Learner Lab | Hoàn thành |
 | Thiết kế kiến trúc | Tài liệu thiết kế + bảng thành phần + quyết định thiết kế + ước tính chi phí | Hoàn thành |
 | Vẽ sơ đồ | Sơ đồ kiến trúc tổng thể và sơ đồ luồng Run Command | Hoàn thành |
-| Dựng nền tảng (VPC / IAM LabRole / S3…) | CloudFormation: VPC, 2 subnet, IGW, SG (0 inbound), S3 Gateway Endpoint, S3 bucket, 2 Log Group, 4 SSM Parameter; xác thực `LabRole`/`LabInstanceProfile` | [Hoàn thành / ghi rõ phần chưa xong] |
-| Gắn tag | 3 tag `Project`, `Owner`, `Environment` trên mọi tài nguyên + script kiểm tra tự động | [Hoàn thành] |
+| Dựng nền tảng (VPC / IAM LabRole / S3…) | CloudFormation: VPC, 2 subnet, IGW, SG (0 inbound), S3 Gateway Endpoint, S3 bucket, 2 Log Group, 4 SSM Parameter; xác thực `LabRole`/`LabInstanceProfile` | Hoàn thành (stack `CREATE_COMPLETE`, 19 tài nguyên) |
+| Gắn tag | 3 tag `Project`, `Owner`, `Environment` trên mọi tài nguyên + script kiểm tra tự động | Hoàn thành |
 
 ## 2. Công việc đã làm và số giờ
 
 | Ngày | Số giờ | Nội dung | Sản phẩm / minh chứng |
 | --- | :---: | --- | --- |
-| [dd/mm] | 2.5 | Đọc tài liệu AWS Systems Manager; tìm hiểu managed node, Run Command (targets theo tag, MaxConcurrency/MaxErrors), State Manager (association, compliance), Patch Manager (baseline, Patch Group, Scan/Install), Parameter Store | `docs/research/aws-services-study.md` |
-| [dd/mm] | 2.0 | Phân tích ràng buộc Learner Lab; thiết kế mạng (VPC, subnet, SG 0 inbound, không dùng NAT), thiết kế S3/CloudWatch; vẽ sơ đồ kiến trúc và sơ đồ luồng | `docs/architecture/architecture-design.md`, `docs/architecture/diagrams/` |
-| [dd/mm] | 2.0 | Viết template CloudFormation `foundation.yaml`; chuẩn hóa tag/đặt tên; viết script triển khai, kiểm tra, dọn dẹp; chạy `cfn-lint` | `iac/foundation.yaml`, `scripts/`, `docs/guidelines/tagging-standards.md` |
-| [dd/mm] | 1.5 | Triển khai trên Learner Lab, chạy `03_verify_foundation.sh`, smoke test SSM (1 EC2 nhận Run Command không SSH), chụp minh chứng, terminate EC2 | `evidence/week1/` |
-| [dd/mm] | 0.5 | Viết worklog, commit & push Git | commit [`<hash>`](https://github.com/{{GITHUB_USER}}/cloud-ssm-fleet-management/commits/main) |
-| | **8.5** | **Tổng (yêu cầu ≥ 8.0 giờ/tuần)** | |
+| 10/12 | 2.5 | Đọc tài liệu AWS Systems Manager; tìm hiểu managed node, Run Command (targets theo tag, MaxConcurrency/MaxErrors), State Manager (association, compliance), Patch Manager (baseline, Patch Group, Scan/Install), Parameter Store | `docs/research/aws-services-study.md` |
+| 10–11/12 | 2.0 | Phân tích ràng buộc Learner Lab; thiết kế mạng (VPC, subnet, SG 0 inbound, không dùng NAT), thiết kế S3/CloudWatch; vẽ sơ đồ kiến trúc và sơ đồ luồng | `docs/architecture/architecture-design.md`, `docs/architecture/diagrams/` |
+| 11/12 | 2.0 | Viết template CloudFormation `foundation.yaml`; chuẩn hóa tag/đặt tên; viết script triển khai, kiểm tra, dọn dẹp; chạy `cfn-lint` | `iac/foundation.yaml`, `scripts/`, `docs/guidelines/tagging-standards.md` |
+| 11/12 | 2.0 | Triển khai trên Learner Lab (17:25–19:30), chạy `03_verify_foundation.sh`, smoke test SSM (1 EC2 nhận Run Command không SSH), chụp minh chứng, terminate EC2 | `evidence/week1/` |
+| 11/12 | 0.5 | Viết worklog, commit & push Git | [lịch sử commit](https://github.com/huyqt0602/cloud-ssm-fleet-management/commits/main) |
+| | **9.0** | **Tổng (yêu cầu ≥ 8.0 giờ/tuần)** | |
 
 ## 3. Kiến trúc đã thiết kế
 
-![Kiến trúc](https://github.com/{{GITHUB_USER}}/cloud-ssm-fleet-management/blob/main/docs/architecture/diagrams/architecture.png?raw=true)
+![Kiến trúc](https://github.com/huyqt0602/cloud-ssm-fleet-management/blob/main/docs/architecture/diagrams/architecture.png?raw=true)
 
 - SSM Agent trên EC2 **chủ động kết nối ra** SSM qua HTTPS 443 → Security Group **không có inbound** (không SSH/RDP).
 - Chọn máy theo **tag** `Project=SSMFleet`; fleet 2 Amazon Linux 2023 + 2 Windows (Tuần 2).
@@ -56,12 +49,12 @@ Xóa toàn bộ khối chú thích này trước khi nộp.
 | IGW + route table | `0.0.0.0/0 → IGW` |
 | S3 Gateway Endpoint | miễn phí |
 | Security Group `fleetlab-fleet-sg` | **0 inbound**, outbound 443 và 80 |
-| S3 `fleetlab-{{MSSV}}-<AccountId>` | SSE-S3, Block Public Access, chỉ TLS, lifecycle 30 ngày, 5 prefix |
+| S3 `fleetlab-24110229-<AccountId>` | SSE-S3, Block Public Access, chỉ TLS, lifecycle 30 ngày, 5 prefix |
 | CloudWatch Log Groups | `/fleetlab/run-command`, `/fleetlab/patch-manager` (7 ngày) |
 | Parameter Store | `/fleetlab/dev/app/motd`, `.../app/log-level`, `.../s3/artifact-bucket`, `.../cloudwatch/run-command-log-group` |
 | IAM | dùng `LabRole` / `LabInstanceProfile` có sẵn – **không tạo IAM user/role** |
 
-**Gắn tag:** `Project=SSMFleet`, `Owner={{MSSV}}`, `Environment=Development` – gắn trong template, ở mức stack và trên object S3; script `03_verify_foundation.sh` đọc lại và so khớp ([x]/[y] kiểm tra PASS – điền kết quả thật).
+**Gắn tag:** `Project=SSMFleet`, `Owner=24110229`, `Environment=Development` – gắn trong template, ở mức stack và trên object S3; script `03_verify_foundation.sh` đọc lại và so khớp (**33 PASS, 0 FAIL**; 15 tài nguyên có tag `Project=SSMFleet`).
 
 ## 5. Tuân thủ yêu cầu đề tài
 
@@ -69,18 +62,19 @@ Xóa toàn bộ khối chú thích này trước khi nộp.
 | --- | --- |
 | Region `us-east-1` | Đạt (script chặn region khác) |
 | Dùng LabRole/LabInstanceProfile, không tạo IAM | Đạt (template không có `AWS::IAM::*`) |
-| ≤ 4 EC2 nhỏ, ≤ 9 instance, ≤ 32 vCPU, EBS ≤ 100 GB | Tuần 1 chạy tối đa 1 EC2 `t3.micro` (smoke test, đã terminate) |
+| ≤ 4 EC2 nhỏ, ≤ 9 instance, ≤ 32 vCPU, EBS ≤ 100 GB | Tuần 1 chạy 1 EC2 `t3.micro` trong ~2 phút (smoke test, đã terminate) |
 | Tag Project/Owner trên tài nguyên | Đạt |
-| Dừng/xóa tài nguyên sau mỗi buổi | Đạt – [xác nhận: không còn EC2 chạy] |
+| Dừng/xóa tài nguyên sau mỗi buổi | Đạt – smoke test EC2 đã terminate, CloudWatch Resource Health: 0 instance |
 | Bằng chứng có Account ID, Region, thời gian | Đạt – ảnh trong `evidence/week1/` |
-| Chi phí tuần 1 | [$0.xx – lấy từ Billing] |
+| Chi phí tuần 1 | < $0.01 (ước tính theo thời gian chạy; Cost Explorer: $0.00, dữ liệu có độ trễ ~24 giờ) |
 
 ## 6. Khó khăn / sự cố
 
 | Sự cố | Nguyên nhân | Cách xử lý |
 | --- | --- | --- |
 | Template ban đầu đặt tên Parameter `/ssmfleet/...` bị `cfn-lint` cảnh báo | Tên Parameter Store **không được bắt đầu bằng `aws` hoặc `ssm`** | Đổi tiền tố tài nguyên sang `fleetlab` |
-| [Điền sự cố thật gặp khi triển khai trên Learner Lab, nếu có] | | |
+| Cost Explorer hiển thị $0.00 với khoảng ngày kết thúc 30/11 | Báo cáo mặc định xem 6 tháng; dữ liệu trễ ~24 giờ | Chỉnh lại khoảng ngày, kiểm tra lại sau 24 giờ |
+| Managed node chưa Online ngay khi instance running | SSM Agent cần vài giây để đăng ký | Script chờ tối đa 420 s; Online sau **17 s** |
 
 ## 7. Kế hoạch tuần 2
 

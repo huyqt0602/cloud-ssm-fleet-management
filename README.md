@@ -1,7 +1,7 @@
 # Bulk Server Configuration Management with AWS Systems Manager
 
 Dự án môn **Điện toán đám mây** – đợt 2, HK1 2026–2027 · Nhóm đề tài: **DevOps & IaC**
-**GVHD:** Huỳnh Xuân Phụng · **Sinh viên:** {{STUDENT_NAME}} – MSSV {{MSSV}} (làm cá nhân)
+**GVHD:** Huỳnh Xuân Phụng · **Sinh viên:** Trương Quang Huy – MSSV 24110229 (làm cá nhân)
 **Môi trường:** AWS Academy Learner Lab · Region `us-east-1` · `LabRole` / `LabInstanceProfile`
 
 > Thực hành quản lý một đội server **không cần SSH/RDP**: chạy lệnh từ xa (Run Command), duy trì cấu hình mong muốn (State Manager) và vá hệ điều hành (Patch Manager).
@@ -60,7 +60,7 @@ cloud-ssm-fleet-management/
 | Key | Value |
 | --- | --- |
 | `Project` | `SSMFleet` |
-| `Owner` | `{{MSSV}}` |
+| `Owner` | `24110229` |
 | `Environment` | `Development` |
 
 Chi tiết: [docs/guidelines/tagging-standards.md](docs/guidelines/tagging-standards.md)
@@ -104,7 +104,7 @@ Kiểm tra tĩnh template trước khi deploy (trên máy cá nhân): `pip insta
 git init -b main
 git add .gitignore README.md config.env.example iac docs scripts evidence
 git commit -m "docs: nghiên cứu dịch vụ và thiết kế kiến trúc tuần 1"
-git remote add origin https://github.com/{{GITHUB_USER}}/cloud-ssm-fleet-management.git
+git remote add origin https://github.com/huyqt0602/cloud-ssm-fleet-management.git
 git push -u origin main
 ```
 

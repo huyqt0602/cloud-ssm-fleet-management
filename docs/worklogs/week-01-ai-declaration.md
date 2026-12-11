@@ -36,10 +36,9 @@ nghiên cứu dịch vụ, thiết kế kiến trúc, vẽ sơ đồ, thiết l�
 **Phần bạn đã sửa / hoàn thiện** *(điền lại bằng lời của bạn, chỉ ghi những gì đã làm thật)*:
 
 ```
-[Ví dụ – sửa lại cho đúng thực tế:]
-- Đọc lại tài liệu AWS chính thức về Run Command / State Manager / Patch Manager và đối chiếu, chỉnh lại phần nghiên cứu bằng hiểu biết của mình.
-- Tự chạy cfn-lint và triển khai stack trên Learner Lab của tôi; sửa [mô tả lỗi/tham số thực tế bạn đã sửa, ví dụ CIDR, tên prefix, bật/tắt S3 Endpoint].
-- Chạy 03_verify_foundation.sh và 04_smoke_test_ssm.sh, chụp ảnh minh chứng (Account ID, Region, giờ) và kiểm tra chi phí trên Billing.
-- Vẽ lại / chỉnh sơ đồ cho khớp với tài nguyên thực tế đã tạo; [nêu thay đổi cụ thể].
-- Có thể giải thích: vì sao SG không cần inbound, vì sao không dùng NAT, Patch Group hoạt động thế nào, vì sao tên Parameter không được bắt đầu bằng "ssm".
+- Tự triển khai stack CloudFormation trên Learner Lab của tôi (tài khoản 471112863410, us-east-1): stack CREATE_COMPLETE, 19 tài nguyên.
+- Chạy 01_check_prereqs.sh (5 PASS), 03_verify_foundation.sh (33 PASS, 0 FAIL) và 04_smoke_test_ssm.sh (5 PASS; node Online sau 17 giây, Run Command Success, EC2 đã terminate).
+- Tự chụp ảnh minh chứng trên CloudShell và Console (CloudFormation, VPC, Security Group, S3, Parameter Store, CloudWatch, Cost Explorer) và kiểm tra chi phí.
+- Điền thông tin cá nhân (họ tên, MSSV, mã lớp, GitHub) và chỉnh sửa nội dung báo cáo.
+- [Bổ sung những gì bạn thực sự đã tự đọc/đối chiếu/sửa thêm, nếu có]
 ```

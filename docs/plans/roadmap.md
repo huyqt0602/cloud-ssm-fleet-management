@@ -1,6 +1,6 @@
 # KẾ HOẠCH 4 TUẦN
 
-Đề tài: **Bulk Server Configuration Management with Systems Manager** · Sinh viên: {{STUDENT_NAME}} ({{MSSV}}) · GVHD: Huỳnh Xuân Phụng
+Đề tài: **Bulk Server Configuration Management with Systems Manager** · Sinh viên: Trương Quang Huy (24110229) · GVHD: Huỳnh Xuân Phụng
 
 Yêu cầu: tối thiểu **8 giờ/tuần**; mỗi tuần nộp worklog; Learner Lab `us-east-1`; ≤ 4 EC2 nhỏ.
 

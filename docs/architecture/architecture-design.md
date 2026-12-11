@@ -1,7 +1,7 @@
 # THIẾT KẾ KIẾN TRÚC HỆ THỐNG
 
 Đề tài: **Bulk Server Configuration Management with Systems Manager (Run Command, State Manager, Patch Manager)** – nhóm DevOps & IaC
-Sinh viên: {{STUDENT_NAME}} – MSSV {{MSSV}} · GVHD: Huỳnh Xuân Phụng
+Sinh viên: Trương Quang Huy – MSSV 24110229 · GVHD: Huỳnh Xuân Phụng
 Môi trường: AWS Academy Learner Lab · Region `us-east-1`
 
 ## 1. Mục tiêu thiết kế

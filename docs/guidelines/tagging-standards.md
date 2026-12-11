@@ -1,6 +1,6 @@
 # QUY CHUẨN GẮN TAG VÀ ĐẶT TÊN TÀI NGUYÊN AWS
 
-Đề tài: **Bulk Server Configuration Management with Systems Manager** · Sinh viên: {{STUDENT_NAME}} ({{MSSV}})
+Đề tài: **Bulk Server Configuration Management with Systems Manager** · Sinh viên: Trương Quang Huy (24110229)
 
 ## 1. Tag bắt buộc
 
@@ -9,7 +9,7 @@ Mọi tài nguyên tạo ra (VPC, subnet, IGW, route table, Security Group, EC2,
 | Tag key | Giá trị | Ý nghĩa |
 | --- | --- | --- |
 | `Project` | `SSMFleet` | Tên đề tài – dùng để lọc, tính chi phí, và để SSM chọn máy mục tiêu |
-| `Owner` | `{{MSSV}}` | MSSV của sinh viên (làm một mình) |
+| `Owner` | `24110229` | MSSV của sinh viên (làm một mình) |
 | `Environment` | `Development` | Môi trường |
 
 Đề tài yêu cầu bắt buộc `Project` và `Owner`; `Environment` được thêm theo thông lệ của môn học.
@@ -42,7 +42,7 @@ aws resourcegroupstaggingapi get-resources \
 | VPC / IGW / Route table | `<prefix>-vpc`, `-igw`, `-public-rt` | `fleetlab-vpc` |
 | Subnet | `<prefix>-public-a`, `-public-b` | `fleetlab-public-a` |
 | Security Group | `<prefix>-fleet-sg` | `fleetlab-fleet-sg` |
-| S3 bucket | `<prefix>-<MSSV>-<AccountId>` | `fleetlab-{{MSSV}}-123456789012` |
+| S3 bucket | `<prefix>-<MSSV>-<AccountId>` | `fleetlab-24110229-123456789012` |
 | CloudWatch Log Group | `/<prefix>/<chức-năng>` | `/fleetlab/run-command` |
 | SSM Parameter | `/<prefix>/dev/<nhóm>/<tên>` | `/fleetlab/dev/app/motd` |
 | EC2 (Tuần 2) | `<prefix>-<os>-<số>` | `fleetlab-linux-1`, `fleetlab-win-1` |

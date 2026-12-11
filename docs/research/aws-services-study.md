@@ -1,7 +1,7 @@
 # NGHIÊN CỨU CÁC DỊCH VỤ AWS – TUẦN 1
 
 Đề tài: **Bulk Server Configuration Management with Systems Manager (Run Command, State Manager, Patch Manager)** – nhóm DevOps & IaC.
-Sinh viên: {{STUDENT_NAME}} – MSSV {{MSSV}}.
+Sinh viên: Trương Quang Huy – MSSV 24110229.
 
 Tài liệu này ghi lại kết quả nghiên cứu các dịch vụ dùng trong đề tài, cách chúng liên quan với nhau và những điểm cần lưu ý khi chạy trong AWS Learner Lab.
 
