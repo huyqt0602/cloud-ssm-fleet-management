@@ -1,0 +1,29 @@
+# Cau hinh ca nhan / bi mat
+config.env
+.env
+*.pem
+credentials
+
+# AWS CLI / CloudShell
+.aws/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# File lon: de tren Drive/YouTube, khong push len Git
+*.mp4
+*.mkv
+*.mov
+*.zip
+
+# Bao cao Word/PDF nop rieng cho GVHD (khong push len Git)
+*.docx
+*.doc

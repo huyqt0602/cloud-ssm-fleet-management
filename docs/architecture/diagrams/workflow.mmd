@@ -1,0 +1,23 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"DejaVu Sans, Arial, sans-serif","fontSize":"14px","primaryColor":"#EAF2FB","primaryBorderColor":"#2F6DB5","lineColor":"#475569","actorBkg":"#EAF2FB","actorBorder":"#2F6DB5","noteBkgColor":"#FEF9C3","noteBorderColor":"#A16207"}}}%%
+sequenceDiagram
+    autonumber
+    actor Admin as Sinh viên
+    participant SSM as Systems Manager (API)
+    participant Agent as SSM Agent trên EC2
+    participant EC2 as EC2 (Linux / Windows)
+    participant S3 as S3 bucket
+    participant CW as CloudWatch Logs
+
+    Note over Agent,SSM: Agent chủ động kết nối RA qua HTTPS 443, không cần SSH/RDP
+    Agent->>SSM: Đăng ký managed node (dùng LabInstanceProfile)
+    Admin->>SSM: SendCommand(document, Targets = tag Project=SSMFleet, MaxConcurrency, MaxErrors)
+    SSM-->>Agent: Giao lệnh qua kênh Agent đã mở
+    Agent->>EC2: Thực thi document (AWS-RunShellScript / RunPowerShellScript / custom)
+    EC2-->>Agent: stdout, stderr, exit code
+    Agent->>S3: Ghi output (run-command-output/)
+    Agent->>CW: Ghi log (/fleetlab/run-command)
+    Agent-->>SSM: Báo cáo trạng thái
+    Admin->>SSM: Xem kết quả từng máy (Console / get-command-invocation)
+
+    Note over Admin,SSM: State Manager: Association chạy theo lịch, tự ép cấu hình và báo compliance
+    Note over Admin,SSM: Patch Manager: Baseline + tag Patch Group, chạy Scan hoặc Install, báo compliance
