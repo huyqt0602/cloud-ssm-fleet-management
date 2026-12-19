@@ -1,0 +1,183 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  [Tuan 2] Fleet 4 EC2 (2 Amazon Linux 2023 + 2 Windows Server 2022) cho de tai
+  "Bulk Server Configuration Management with Systems Manager".
+  Dung lai VPC / subnet / Security Group (0 inbound) cua stack foundation (Tuan 1).
+  Gan LabInstanceProfile co san (KHONG tao IAM). IMDSv2 bat buoc. Khong mo SSH/RDP.
+
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+      - Label: { default: "Thong tin sinh vien & tag bat buoc" }
+        Parameters: [OwnerTag, ProjectTag, EnvironmentTag, NamePrefix, PatchGroup]
+      - Label: { default: "Lay tu Outputs cua stack foundation" }
+        Parameters: [SubnetAId, SubnetBId, FleetSecurityGroupId]
+      - Label: { default: "May chu" }
+        Parameters: [InstanceProfileName, LinuxInstanceType, WindowsInstanceType, LinuxAmiId, WindowsAmiId]
+
+Parameters:
+  OwnerTag:
+    Type: String
+    Description: MSSV cua sinh vien (gia tri tag Owner bat buoc).
+    AllowedPattern: '^[0-9]{6,12}$'
+    ConstraintDescription: MSSV chi gom chu so (6-12 ky tu).
+  ProjectTag:
+    Type: String
+    Default: SSMFleet
+  EnvironmentTag:
+    Type: String
+    Default: Development
+    AllowedValues: [Development]
+  NamePrefix:
+    Type: String
+    Default: fleetlab
+    AllowedPattern: '^[a-z][a-z0-9-]{2,20}$'
+  PatchGroup:
+    Type: String
+    Default: fleetlab-dev
+    Description: Gia tri tag "Patch Group" (Tuan 3 dung de gan patch baseline).
+  SubnetAId:
+    Type: AWS::EC2::Subnet::Id
+    Description: Output PublicSubnetAId cua stack foundation.
+  SubnetBId:
+    Type: AWS::EC2::Subnet::Id
+    Description: Output PublicSubnetBId cua stack foundation.
+  FleetSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Output FleetSecurityGroupId cua stack foundation (0 inbound).
+  InstanceProfileName:
+    Type: String
+    Default: LabInstanceProfile
+    Description: Instance profile co san cua Learner Lab (chua LabRole). Khong tao moi.
+  LinuxInstanceType:
+    Type: String
+    Default: t3.micro
+    AllowedValues: [t3.nano, t3.micro, t3.small]
+  WindowsInstanceType:
+    Type: String
+    Default: t3.medium
+    AllowedValues: [t3.small, t3.medium, t3.large]
+  LinuxAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+    Description: AMI Amazon Linux 2023 moi nhat (lay qua SSM Parameter cong khai, khong ghi cung AMI ID).
+  WindowsAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-windows-latest/Windows_Server-2022-English-Full-Base
+    Description: AMI Windows Server 2022 moi nhat (SSM Agent cai san).
+
+Resources:
+  # ===========================================================================
+  # 2 x Amazon Linux 2023: moi subnet / AZ mot may
+  # ===========================================================================
+  LinuxNode1:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LinuxAmiId
+      InstanceType: !Ref LinuxInstanceType
+      SubnetId: !Ref SubnetAId
+      SecurityGroupIds: [!Ref FleetSecurityGroupId]
+      IamInstanceProfile: !Ref InstanceProfileName
+      Monitoring: false
+      MetadataOptions:
+        HttpTokens: required
+        HttpEndpoint: enabled
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: { VolumeSize: 8, VolumeType: gp3, DeleteOnTermination: true }
+      Tags:
+        - { Key: Name, Value: !Sub '${NamePrefix}-al2023-01' }
+        - { Key: Project, Value: !Ref ProjectTag }
+        - { Key: Owner, Value: !Ref OwnerTag }
+        - { Key: Environment, Value: !Ref EnvironmentTag }
+        - { Key: Role, Value: fleet-node }
+        - { Key: OS, Value: Linux }
+        - { Key: 'Patch Group', Value: !Ref PatchGroup }
+
+  LinuxNode2:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LinuxAmiId
+      InstanceType: !Ref LinuxInstanceType
+      SubnetId: !Ref SubnetBId
+      SecurityGroupIds: [!Ref FleetSecurityGroupId]
+      IamInstanceProfile: !Ref InstanceProfileName
+      Monitoring: false
+      MetadataOptions:
+        HttpTokens: required
+        HttpEndpoint: enabled
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: { VolumeSize: 8, VolumeType: gp3, DeleteOnTermination: true }
+      Tags:
+        - { Key: Name, Value: !Sub '${NamePrefix}-al2023-02' }
+        - { Key: Project, Value: !Ref ProjectTag }
+        - { Key: Owner, Value: !Ref OwnerTag }
+        - { Key: Environment, Value: !Ref EnvironmentTag }
+        - { Key: Role, Value: fleet-node }
+        - { Key: OS, Value: Linux }
+        - { Key: 'Patch Group', Value: !Ref PatchGroup }
+
+  # ===========================================================================
+  # 2 x Windows Server 2022 (can ~4 GB RAM de phan hoi tot khi va => t3.medium)
+  # ===========================================================================
+  WindowsNode1:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref WindowsAmiId
+      InstanceType: !Ref WindowsInstanceType
+      SubnetId: !Ref SubnetAId
+      SecurityGroupIds: [!Ref FleetSecurityGroupId]
+      IamInstanceProfile: !Ref InstanceProfileName
+      Monitoring: false
+      MetadataOptions:
+        HttpTokens: required
+        HttpEndpoint: enabled
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs: { VolumeSize: 30, VolumeType: gp3, DeleteOnTermination: true }
+      Tags:
+        - { Key: Name, Value: !Sub '${NamePrefix}-win2022-01' }
+        - { Key: Project, Value: !Ref ProjectTag }
+        - { Key: Owner, Value: !Ref OwnerTag }
+        - { Key: Environment, Value: !Ref EnvironmentTag }
+        - { Key: Role, Value: fleet-node }
+        - { Key: OS, Value: Windows }
+        - { Key: 'Patch Group', Value: !Ref PatchGroup }
+
+  WindowsNode2:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref WindowsAmiId
+      InstanceType: !Ref WindowsInstanceType
+      SubnetId: !Ref SubnetBId
+      SecurityGroupIds: [!Ref FleetSecurityGroupId]
+      IamInstanceProfile: !Ref InstanceProfileName
+      Monitoring: false
+      MetadataOptions:
+        HttpTokens: required
+        HttpEndpoint: enabled
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs: { VolumeSize: 30, VolumeType: gp3, DeleteOnTermination: true }
+      Tags:
+        - { Key: Name, Value: !Sub '${NamePrefix}-win2022-02' }
+        - { Key: Project, Value: !Ref ProjectTag }
+        - { Key: Owner, Value: !Ref OwnerTag }
+        - { Key: Environment, Value: !Ref EnvironmentTag }
+        - { Key: Role, Value: fleet-node }
+        - { Key: OS, Value: Windows }
+        - { Key: 'Patch Group', Value: !Ref PatchGroup }
+
+Outputs:
+  LinuxNode1Id:
+    Value: !Ref LinuxNode1
+  LinuxNode2Id:
+    Value: !Ref LinuxNode2
+  WindowsNode1Id:
+    Value: !Ref WindowsNode1
+  WindowsNode2Id:
+    Value: !Ref WindowsNode2
+  InstanceProfileUsed:
+    Description: Instance profile co san, gan cho ca 4 EC2.
+    Value: !Ref InstanceProfileName

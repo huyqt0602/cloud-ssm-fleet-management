@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Thu vien dung chung cho cac script Tuan 1. Duoc "source" boi 01..05, khong chay truc tiep.
+# Thu vien dung chung cho cac script Tuan 1-2. Duoc "source" boi 01..12, khong chay truc tiep.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -21,6 +21,10 @@ PROJECT_TAG="${PROJECT_TAG:-SSMFleet}"
 ENVIRONMENT_TAG="${ENVIRONMENT_TAG:-Development}"
 STACK_NAME="${STACK_NAME:-ssmfleet-foundation}"
 INSTANCE_PROFILE_NAME="${INSTANCE_PROFILE_NAME:-LabInstanceProfile}"
+# --- Tuan 2 ---
+FLEET_STACK_NAME="${FLEET_STACK_NAME:-ssmfleet-fleet}"
+PATCH_GROUP="${PATCH_GROUP:-fleetlab-dev}"
+LAB_ROLE_NAME="${LAB_ROLE_NAME:-LabRole}"
 export AWS_DEFAULT_REGION="$AWS_REGION"
 export AWS_PAGER=""
 
@@ -65,6 +69,52 @@ stack_output() {
 ec2_tag_list() {
   printf '{Key=Project,Value=%s},{Key=Owner,Value=%s},{Key=Environment,Value=%s},{Key=Name,Value=%s}' \
     "$PROJECT_TAG" "$OWNER_MSSV" "$ENVIRONMENT_TAG" "$1"
+}
+
+# ---------------------------------------------------------------------------
+# Tuan 2: ham tro giup cho fleet 4 EC2 (tag Role=fleet-node)
+# ---------------------------------------------------------------------------
+# Lay output cua stack fleet theo key
+fleet_output() {
+  aws cloudformation describe-stacks --stack-name "$FLEET_STACK_NAME" \
+    --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue | [0]" --output text
+}
+
+# Liet ke Instance ID cua fleet (cach nhau bang dau cach). $1 = cac trang thai, mac dinh: con ton tai
+fleet_ids() {
+  local states="${1:-pending,running,stopping,stopped}"
+  aws ec2 describe-instances \
+    --filters "Name=tag:Project,Values=$PROJECT_TAG" "Name=tag:Owner,Values=$OWNER_MSSV" \
+              "Name=tag:Role,Values=fleet-node" "Name=instance-state-name,Values=$states" \
+    --query 'Reservations[].Instances[].InstanceId' --output text | tr '\t' ' ' | xargs
+}
+
+# In bang cac may cua fleet (sap xep theo Name). $1 = danh sach Instance ID
+fleet_table() {
+  # shellcheck disable=SC2086
+  aws ec2 describe-instances --instance-ids $1 \
+    --query "sort_by(Reservations[].Instances[].[Tags[?Key=='Name']|[0].Value, InstanceId, InstanceType, State.Name, Placement.AvailabilityZone, PrivateIpAddress, PublicIpAddress], &[0])" \
+    --output table
+}
+
+# Dem so may o trang thai PingStatus=Online trong danh sach. $1 = danh sach Instance ID
+ssm_online_count() {
+  aws ssm describe-instance-information \
+    --filters "Key=InstanceIds,Values=${1// /,}" "Key=PingStatus,Values=Online" \
+    --query 'length(InstanceInformationList)' --output text 2>/dev/null || echo 0
+}
+
+# Cho den khi du may Online tren SSM. $1 = danh sach ID, $2 = timeout (giay). Tra ve 0 neu du may.
+wait_ssm_online() {
+  local ids="$1" timeout="${2:-900}" want n start=$SECONDS
+  want="$(wc -w <<<"$ids" | xargs)"
+  while :; do
+    n="$(ssm_online_count "$ids")"
+    info "Managed node Online: $n/$want  (da cho $((SECONDS - start))s)"
+    [[ "$n" == "$want" ]] && return 0
+    (( SECONDS - start >= timeout )) && return 1
+    sleep 20
+  done
 }
 
 summary_and_exit() {
