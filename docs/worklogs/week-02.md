@@ -4,7 +4,7 @@
 
 - File báo cáo tuần 2: https://github.com/huyqt0602/cloud-ssm-fleet-management/blob/main/docs/Bao%20cao%20tuan%202%20-%20SSM%20Fleet.docx
 - GitHub Repository: https://github.com/huyqt0602/cloud-ssm-fleet-management
-- Thời gian: 14/12/2026 – 18/12/2026 · **Tổng số giờ thực hiện: 13 giờ** (yêu cầu tối thiểu 8 giờ/tuần) – bảng chi tiết ở mục “Số giờ thực hiện” bên dưới.
+- Thời gian: 14/12/2026 – 20/12/2026 · **Tổng số giờ thực hiện: 13 giờ** (yêu cầu tối thiểu 8 giờ/tuần) – bảng chi tiết ở mục “Số giờ thực hiện” bên dưới.
 
 ## 1. Hoàn thiện sơ đồ kiến trúc hệ thống (phiên bản 2)
 
@@ -12,9 +12,7 @@
 - Vẽ thêm sơ đồ chuỗi kết nối IAM Role / Instance Profile ↔ Systems Manager ↔ Session Manager và Fleet Manager.
 - Cập nhật tài liệu thiết kế `docs/architecture/architecture-design.md`: bảng thành phần, quyết định thiết kế bổ sung của Tuần 2, mục bảo mật.
 
-**Minh chứng sơ đồ kiến trúc (commit):** {{W2-01-src}}
-
-**Commit mã nguồn do em chỉnh sửa với sự hỗ trợ của AI:** {{W2-01-edit}}
+**Minh chứng sơ đồ kiến trúc (commit):** (https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/7ea4156be5523b0e82e06d4475f18a26d82bed7d)
 
 ## 2. Dựng VPC và 4 EC2 bằng CloudFormation
 
@@ -23,11 +21,9 @@
 - Script `06_deploy_fleet.sh`: kiểm tra stack nền tảng, validate và deploy stack `ssmfleet-fleet`, chờ cả 4 máy lên Online trên Systems Manager.
 - Triển khai thành công trên AWS CloudShell: 6 PASS, 0 FAIL; 4/4 managed node Online sau 22 giây.
 
-**Commit mã nguồn ban đầu do AI tạo:** {{W2-02-src}}
+**Commit mã nguồn:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/ce2d24f2b7ae3024442df73475f7a46371c6d2ec
 
-**Commit mã nguồn do em chỉnh sửa với sự hỗ trợ của AI:** {{W2-02-edit}}
-
-**Commit minh chứng triển khai:** {{W2-02-evidence}}
+**Commit minh chứng triển khai:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/74610a72f06915c8884b9295044a18f705507181
 
 ## 3. Cấu hình IAM Role / Instance Profile kết nối Systems Manager
 
@@ -35,11 +31,9 @@
 - Script `07_verify_iam_ssm.sh`: kiểm tra instance profile → LabRole, trust policy `ec2.amazonaws.com`, quyền `ssm` / `ssmmessages` / `ec2messages` của LabRole, từng EC2 đã gắn instance profile và bật IMDSv2, 4 node đã đăng ký Online.
 - Chạy kiểm tra trên CloudShell và đối chiếu trên Console (EC2 → Security → IAM Role).
 
-**Commit mã nguồn ban đầu do AI tạo:** {{W2-03-src}}
+**Commit mã nguồn:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/974153d7dad10d510b8bc367194588fb019096f6
 
-**Commit mã nguồn do em chỉnh sửa với sự hỗ trợ của AI:** {{W2-03-edit}}
-
-**Commit minh chứng triển khai:** {{W2-03-evidence}}
+**Commit minh chứng triển khai:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/c9153b57dd632199fe488889fb11c615795db5aa
 
 ## 4. Kiểm tra Session Manager
 
@@ -47,22 +41,18 @@
 - Mở phiên shell trên Console vào một máy Linux và một máy Windows (PowerShell) mà không cần SSH/RDP; Security Group vẫn không có rule inbound.
 - Lần chạy đầu script báo 4 PASS, 2 FAIL; chạy lại thì cả 4 máy connected và phiên chạy lệnh thành công (xem mục Sự cố).
 
-**Commit mã nguồn ban đầu do AI tạo:** {{W2-04-src}}
+**Commit mã nguồn:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/b47110960239862022d608b43942f51efe70d8af
 
-**Commit mã nguồn do em chỉnh sửa với sự hỗ trợ của AI:** {{W2-04-edit}}
-
-**Commit minh chứng triển khai:** {{W2-04-evidence}}
+**Commit minh chứng triển khai:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/f5694e66c33b221eed77e12472b82bcc7859f6c3
 
 ## 5. Kiểm tra Fleet Manager
 
 - Script `09_check_fleet_manager.sh`: đọc cùng nguồn dữ liệu với Fleet Manager (`describe-instance-information`, `describe-instance-properties`), đối chiếu 4 node Online, 2 Linux + 2 Windows, loại EC2Instance (5 PASS, 0 FAIL).
 - Trên Console: Systems Manager → Fleet Manager → Managed nodes, xem Node details (hệ điều hành, phiên bản SSM Agent, IP, tag).
 
-**Commit mã nguồn ban đầu do AI tạo:** {{W2-05-src}}
+**Commit mã nguồn:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/fbd47e6736c6960d8e769b795a2e9c8df0ff4fe1
 
-**Commit mã nguồn do em chỉnh sửa với sự hỗ trợ của AI:** {{W2-05-edit}}
-
-**Commit minh chứng triển khai:** {{W2-05-evidence}}
+**Commit minh chứng triển khai:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/8e67d525d7380ae208b70357755c5c4e32df87e8
 
 ## 6. Chạy lệnh hàng loạt bằng Run Command theo tag
 
@@ -70,29 +60,25 @@
 - Lệnh chỉ đọc thông tin (hostname, hệ điều hành, SSM Agent, dung lượng đĩa, IMDSv1 bị chặn); output ghi về S3 (`run-command-output/week2/`) và CloudWatch Logs (`/fleetlab/run-command`).
 - Kết quả: 2/2 máy Linux và 2/2 máy Windows `Success` (3 PASS, 0 FAIL).
 
-**Commit mã nguồn ban đầu do AI tạo:** {{W2-06-src}}
+**Commit mã nguồn:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/5f20e8b995a4240a8dbfd88e1de24204b60d14e2
 
-**Commit mã nguồn do em chỉnh sửa với sự hỗ trợ của AI:** {{W2-06-edit}}
-
-**Commit minh chứng triển khai:** {{W2-06-evidence}}
+**Commit minh chứng triển khai:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/c70ad128ed6ca15e23eee6e3e8df422a52c6a5b3
 
 ## 7. Kiểm tra tổng thể và kiểm soát chi phí
 
 - Script `12_verify_week2.sh`: kiểm tra PASS/FAIL số lượng EC2, tag, IMDSv2, instance profile, Security Group 0 inbound, EBS gp3, node Online và các giới hạn của đề tài (≤ 9 instance, ≤ 32 vCPU).
 - Script `11_fleet_power.sh` (status | stop | start): dừng fleet cuối buổi (`stop`: 4 EC2 stopped, 0 EC2 đang chạy); cập nhật `05_cleanup_foundation.sh` để xóa thêm stack fleet.
 
-**Commit mã nguồn ban đầu do AI tạo:** {{W2-07-src}}
+**Commit mã nguồn:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/64c268933367f5045f8dd020258c3803d25ccb5e
 
-**Commit mã nguồn do em chỉnh sửa với sự hỗ trợ của AI:** {{W2-07-edit}}
-
-**Commit minh chứng triển khai:** {{W2-07-evidence}}
+**Commit minh chứng triển khai:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/bcca7d7d015c0a9df10ae4df25a12e838e5ccc2f
 
 ## 8. Tài liệu, worklog và báo cáo tuần 2
 
 - Cập nhật README, roadmap, quy chuẩn tag, tài liệu nghiên cứu, câu hỏi ôn vấn đáp.
 - Viết worklog tuần 2, khai báo AI và báo cáo Word.
 
-**Commit tài liệu ban đầu do AI tạo:** {{W2-08-src}}
+**Commit tài liệu:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/11b99adb67c910962c8bf0bd9cecfdabd11a3250
 
 ## Số giờ thực hiện
 
