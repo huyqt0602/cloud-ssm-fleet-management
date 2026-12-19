@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Don dep Tuan 1: terminate EC2 con sot (gan tag Project), lam rong S3 bucket, xoa CloudFormation stack.
+# Don dep Tuan 1-2: xoa stack fleet (4 EC2), terminate EC2 con sot (gan tag Project), lam rong S3 bucket, xoa stack foundation.
 # Dung khi ket thuc dot (hoac khi can lam lai tu dau). KHONG chay giua cac tuan neu muon giu ha tang.
 # Cach dung:  ./scripts/05_cleanup_foundation.sh          (hoi xac nhan)
 #             ./scripts/05_cleanup_foundation.sh --yes    (khong hoi)
@@ -12,6 +12,15 @@ fi
 
 log "Banner bang chung"
 evidence_banner
+
+log "0. Xoa stack fleet (4 EC2): $FLEET_STACK_NAME"
+if aws cloudformation describe-stacks --stack-name "$FLEET_STACK_NAME" >/dev/null 2>&1; then
+  aws cloudformation delete-stack --stack-name "$FLEET_STACK_NAME"
+  aws cloudformation wait stack-delete-complete --stack-name "$FLEET_STACK_NAME"
+  pass "Stack $FLEET_STACK_NAME da bi xoa (4 EC2 da terminate)"
+else
+  info "Khong co stack fleet"
+fi
 
 log "1. Terminate EC2 con lai (tag Project=$PROJECT_TAG, Owner=$OWNER_MSSV)"
 IDS="$(aws ec2 describe-instances \
