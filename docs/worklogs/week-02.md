@@ -78,7 +78,7 @@
 - Cập nhật README, roadmap, quy chuẩn tag, tài liệu nghiên cứu, câu hỏi ôn vấn đáp.
 - Viết worklog tuần 2, khai báo AI và báo cáo Word.
 
-**Commit tài liệu:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/11b99adb67c910962c8bf0bd9cecfdabd11a3250
+**Commit tài liệu:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/5702e408ab4e5f912ba9dc5157360ac75b544586
 
 ## Số giờ thực hiện
 
