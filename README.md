@@ -17,8 +17,8 @@ Dự án môn **Điện toán đám mây** – đợt 2, HK1 2026–2027 · Nhó
 | Tuần | Nội dung | Trạng thái |
 | :-: | --- | :-: |
 | 1 | Nghiên cứu dịch vụ, thiết kế kiến trúc, sơ đồ, nền tảng (VPC / LabRole / S3…), gắn tag | **Đã làm** |
-| 2 | Triển khai chức năng lõi, kiểm thử từng thành phần | Kế hoạch |
-| 3 | Tích hợp, bảo mật, giám sát, IaC | Kế hoạch |
+| 2 | Hoàn thiện sơ đồ, dựng 4 EC2, IAM Role/Instance Profile ↔ SSM, kiểm tra Session Manager & Fleet Manager, Run Command theo tag | **Đã làm** – xem [báo cáo tuần 2](docs/worklogs/week-02.md) và [minh chứng](evidence/week2/) |
+| 3 | Custom SSM Document, State Manager, Patch Manager (Scan), giám sát, IaC | Kế hoạch |
 | 4 | Kiểm thử tổng thể, tối ưu chi phí, dọn dẹp, báo cáo, demo | Kế hoạch |
 
 Chi tiết: [docs/plans/roadmap.md](docs/plans/roadmap.md)
@@ -34,7 +34,8 @@ Xem [thiết kế chi tiết](docs/architecture/architecture-design.md) và [lu�
 ```text
 cloud-ssm-fleet-management/
 ├── iac/
-│   └── foundation.yaml                # CloudFormation: VPC, subnet, IGW, SG, S3, Log Group, Parameter Store
+│   ├── foundation.yaml                # Tuần 1 – CloudFormation: VPC, subnet, IGW, SG, S3, Log Group, Parameter Store
+│   └── fleet.yaml                     # Tuần 2 – CloudFormation: 4 EC2 (2 AL2023 + 2 Windows) + LabInstanceProfile
 ├── scripts/                           # Chạy trong AWS CloudShell
 │   ├── lib.sh                         # Hàm dùng chung (đọc config, banner bằng chứng, tag)
 │   ├── 00_init_student_info.sh        # Điền tên/MSSV vào tài liệu + tạo config.env (chạy 1 lần)
@@ -42,15 +43,23 @@ cloud-ssm-fleet-management/
 │   ├── 02_deploy_foundation.sh        # Triển khai nền tảng bằng CloudFormation
 │   ├── 03_verify_foundation.sh        # Kiểm tra cấu hình + 3 tag (PASS/FAIL)
 │   ├── 04_smoke_test_ssm.sh           # (Tùy chọn) 1 EC2 nhận Run Command không SSH rồi tự terminate
-│   └── 05_cleanup_foundation.sh       # Dọn dẹp sạch (EC2, S3, stack)
+│   ├── 05_cleanup_foundation.sh       # Dọn dẹp sạch (fleet, EC2, S3, stack)
+│   ├── 06_deploy_fleet.sh             # Tuần 2: dựng 4 EC2, chờ node Online
+│   ├── 07_verify_iam_ssm.sh           # Tuần 2: IAM Role/Instance Profile ↔ Systems Manager
+│   ├── 08_check_session_manager.sh    # Tuần 2: Session Manager (không SSH/RDP)
+│   ├── 09_check_fleet_manager.sh      # Tuần 2: Fleet Manager / managed node
+│   ├── 10_run_command_by_tag.sh       # Tuần 2: Run Command theo tag OS
+│   ├── 11_fleet_power.sh              # Tuần 2: stop | start | status fleet (kiểm soát chi phí)
+│   ├── 12_verify_week2.sh             # Tuần 2: kiểm tra tổng PASS/FAIL
 ├── docs/
 │   ├── research/aws-services-study.md # Nghiên cứu dịch vụ
 │   ├── architecture/                  # Thiết kế + sơ đồ
 │   ├── guidelines/tagging-standards.md# Quy chuẩn tag & đặt tên
 │   ├── plans/roadmap.md               # Kế hoạch 4 tuần + checklist
 │   ├── study/oral-exam-notes.md       # Câu hỏi vấn đáp tự ôn
-│   └── worklogs/                      # Worklog theo tuần + khai báo AI
-├── evidence/week1/                    # Ảnh minh chứng (Account ID, Region, giờ)
+│   ├── Bao cao tuan 1 - SSM Fleet.docx, Bao cao tuan 2 - SSM Fleet.docx   # Báo cáo Word nộp cho GVHD
+│   └── worklogs/                      # Worklog theo tuần (số giờ, sự cố) + khai báo AI
+├── evidence/week1/, evidence/week2/   # Ảnh minh chứng (Account ID, Region, giờ)
 ├── config.env.example
 └── README.md
 ```
@@ -98,6 +107,20 @@ Kiểm tra tĩnh template trước khi deploy (trên máy cá nhân): `pip insta
 
 > Hạ tầng nền tảng gần như **không tốn phí**; chi phí chủ yếu đến từ EC2 ở Tuần 2 → luôn stop/terminate sau mỗi buổi.
 
+## 6b. Chạy Tuần 2 (trong AWS CloudShell, fleet đã có nền tảng Tuần 1)
+
+```bash
+./scripts/06_deploy_fleet.sh          # 4 EC2 + chờ Online (Windows 5-10 phút)
+./scripts/07_verify_iam_ssm.sh        # IAM Role / Instance Profile ↔ Systems Manager
+./scripts/08_check_session_manager.sh # Session Manager
+./scripts/09_check_fleet_manager.sh   # Fleet Manager
+./scripts/10_run_command_by_tag.sh    # Run Command theo tag
+./scripts/12_verify_week2.sh          # kiểm tra tổng PASS/FAIL
+./scripts/11_fleet_power.sh stop      # CUỐI MỖI BUỔI: dừng 4 EC2
+```
+
+Báo cáo, số giờ và minh chứng Tuần 2: [docs/worklogs/week-02.md](docs/worklogs/week-02.md).
+
 ## 7. Làm việc với Git
 
 ```bash
@@ -108,7 +131,7 @@ git remote add origin https://github.com/huyqt0602/cloud-ssm-fleet-management.gi
 git push -u origin main
 ```
 
-Nên **commit nhỏ, đều, theo từng việc** (nghiên cứu → thiết kế → IaC → scripts → minh chứng → worklog) và push trong tuần làm việc; `config.env` đã nằm trong `.gitignore` nên không bị đẩy lên.
+Từ Tuần 2, **mỗi phần việc commit riêng** với tiền tố `[W2-0X-src|edit|evidence]` để báo cáo nêu link commit. Nên **commit nhỏ, đều, theo từng việc** (nghiên cứu → thiết kế → IaC → scripts → minh chứng → worklog) và push trong tuần làm việc; `config.env` đã nằm trong `.gitignore` nên không bị đẩy lên.
 
 ## 8. Tuân thủ ràng buộc đề tài
 
@@ -116,4 +139,4 @@ Region `us-east-1`/`us-west-2` · chỉ `LabRole`/`LabInstanceProfile` (không t
 
 ## 9. Khai báo sử dụng AI
 
-Có dùng LLM/AI hỗ trợ (tham khảo, sinh nháp tài liệu/code/script). Mọi tài nguyên được tự triển khai và chạy trên Learner Lab; xem [docs/worklogs/week-01-ai-declaration.md](docs/worklogs/week-01-ai-declaration.md).
+Có dùng LLM/AI hỗ trợ (tham khảo, sinh nháp tài liệu/code/script). Mọi tài nguyên được tự triển khai và chạy trên Learner Lab; xem [Tuần 1](docs/worklogs/week-01-ai-declaration.md) và [Tuần 2](docs/worklogs/week-02-ai-declaration.md).

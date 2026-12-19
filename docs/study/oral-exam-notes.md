@@ -27,3 +27,22 @@
 2. Cố tình chạy `03_verify_foundation.sh` khi thiếu một tag để thấy FAIL, rồi sửa lại.
 3. Trong smoke test, xem trên Console: *Fleet Manager → node Online*, *Run Command → Command history*, file output trên S3.
 4. Tự vẽ lại sơ đồ bằng công cụ bạn quen (draw.io…) cho khớp tài nguyên bạn thực sự tạo.
+
+
+---
+
+# ÔN VẤN ĐÁP – TUẦN 2
+
+| # | Câu hỏi | Gợi ý trả lời | Xem ở |
+| :-: | --- | --- | --- |
+| 17 | Learner Lab không tạo được IAM, vậy "cấu hình IAM Role/Instance Profile" ở Tuần 2 là gì? | Gắn `LabInstanceProfile` (chứa `LabRole`) vào EC2 qua `IamInstanceProfile` và kiểm tra bằng `07_verify_iam_ssm.sh` | `iac/fleet.yaml`, `07_verify_iam_ssm.sh` |
+| 18 | Instance profile khác IAM role thế nào? | Role là tập quyền; instance profile là "vỏ bọc" để gắn role vào EC2; agent lấy credentials tạm qua metadata | `iam-ssm-connectivity.png` |
+| 19 | Quyền tối thiểu để EC2 thành managed node? | `ssm:*` (UpdateInstanceInformation…), `ssmmessages:*`, `ec2messages:*` ≈ `AmazonSSMManagedInstanceCore` | `architecture-design.md` §3.1 |
+| 20 | Session Manager khác SSH ở điểm nào? Vì sao không cần mở cổng? | Kênh WebSocket qua `ssmmessages` do agent kết nối ra; có lịch sử phiên; không key/mật khẩu | `08_check_session_manager.sh` |
+| 21 | Fleet Manager lấy dữ liệu ở đâu? Khi nào node không hiện? | Từ danh sách managed node của Systems Manager; thiếu agent/profile/đường ra 443 thì không hiện | `09_check_fleet_manager.sh` |
+| 22 | Vì sao chọn máy theo `tag:OS` mà không theo Instance ID? | Thêm/bớt máy không sửa lệnh; document Linux/Windows khác nhau | `10_run_command_by_tag.sh` |
+| 23 | `MaxConcurrency=1`, `MaxErrors=1` nghĩa là gì? | Mỗi lần 1 máy; dừng khi quá 1 máy lỗi | `10_run_command_by_tag.sh` |
+| 24 | Vì sao Windows dùng `t3.medium`, Linux `t3.micro`? | Windows cần ~4 GB RAM; Linux nhẹ; tổng 8 vCPU ≤ 32 | `fleet.yaml` |
+| 25 | Vì sao tách `fleet.yaml` khỏi `foundation.yaml`? | Dừng/xóa EC2 độc lập với VPC/S3; kiểm soát chi phí | `architecture-design.md` §5 |
+| 26 | Cuối buổi phải làm gì, vì sao? | `11_fleet_power.sh stop`: EC2 tính phí theo giờ, Windows có phí license | `11_fleet_power.sh` |
+| 27 | Phần nào AI tạo, phần nào em sửa? Số giờ thật? | Trả lời theo `week-02-ai-declaration.md`, `week-02-hours.csv` và các commit `-src`/`-edit` | |

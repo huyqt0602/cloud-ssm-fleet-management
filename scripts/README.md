@@ -14,3 +14,16 @@ Chạy trong **AWS CloudShell** (đã có sẵn AWS CLI + credentials Learner La
 `lib.sh` là thư viện dùng chung (không chạy trực tiếp). Cấu hình ở `config.env` (sao từ `config.env.example`).
 
 Mọi script chặn region ngoài `us-east-1`/`us-west-2` và in *banner* (Account ID, Region, thời gian) để chụp làm minh chứng.
+
+
+# Scripts Tuần 2
+
+| Script | Việc làm | Tốn tài nguyên? |
+| --- | --- | --- |
+| `06_deploy_fleet.sh` | Deploy `iac/fleet.yaml`: 4 EC2, chờ 4 node Online | Có (~$0.17/giờ) |
+| `07_verify_iam_ssm.sh` | Kiểm tra IAM Role / Instance Profile ↔ Systems Manager (chỉ đọc) | Không |
+| `08_check_session_manager.sh` | Session Manager: connection status, start-session, lịch sử phiên | Không |
+| `09_check_fleet_manager.sh` | Fleet Manager: managed node, OS, agent | Không |
+| `10_run_command_by_tag.sh` | Run Command theo tag OS (lệnh chỉ đọc) | Không đáng kể |
+| `11_fleet_power.sh status\|stop\|start` | Dừng / bật lại fleet | Giảm chi phí |
+| `12_verify_week2.sh` | Kiểm tra tổng PASS/FAIL | Không |

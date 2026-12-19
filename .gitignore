@@ -27,3 +27,6 @@ Thumbs.db
 # Bao cao Word/PDF nop rieng cho GVHD (khong push len Git)
 *.docx
 *.doc
+
+# Ngoại lệ: báo cáo tuần nộp cho GVHD nằm trong docs/ được phép đưa lên Git (để thầy mở link trong báo cáo)
+!docs/*.docx

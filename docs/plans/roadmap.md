@@ -7,8 +7,8 @@ Yêu cầu: tối thiểu **8 giờ/tuần**; mỗi tuần nộp worklog; Learne
 | Tuần | Trọng tâm (theo đề cương) | Việc cụ thể | Sản phẩm / minh chứng |
 | :---: | --- | --- | --- |
 | **1** | Nghiên cứu dịch vụ, thiết kế kiến trúc, vẽ sơ đồ, dựng nền tảng (VPC/IAM LabRole/S3…), gắn tag | Nghiên cứu SSM/EC2/VPC/S3/CloudWatch; sơ đồ; `iac/foundation.yaml`; scripts; tag; smoke test | `docs/research`, `docs/architecture`, `iac/`, `scripts/`, `evidence/week1/` |
-| **2** | Triển khai chức năng lõi trên AWS, kiểm thử từng thành phần | Khởi chạy 4 EC2 (2 AL2023 + 2 Windows); custom SSM Document; Run Command theo tag; State Manager association; Patch baseline + Patch Group, chạy Scan | Fleet *Online*; kết quả Run Command; association compliance; ảnh Console/CLI |
-| **3** | Tích hợp, bảo mật, giám sát (CloudWatch), tự động hóa/IaC | Output → S3 + CloudWatch; alarm/dashboard; Patch Install có kiểm soát (maintenance window); đưa EC2 + SSM vào IaC; rà soát bảo mật | Dashboard, alarm, compliance report, template mở rộng |
+| **2** | Triển khai chức năng lõi trên AWS, kiểm thử từng thành phần (theo nhận xét GVHD) | Hoàn thiện sơ đồ kiến trúc; dựng VPC + 4 EC2 (2 AL2023 + 2 Windows); IAM Role/Instance Profile kết nối Systems Manager; kiểm tra Session Manager và Fleet Manager; Run Command theo tag | `iac/fleet.yaml`, scripts 06–12, `evidence/week2/`, báo cáo nêu số giờ + link commit từng phần |
+| **3** | Tích hợp, bảo mật, giám sát (CloudWatch), tự động hóa/IaC | **Chuyển từ Tuần 2:** custom SSM Document; State Manager association; Patch baseline + Patch Group, Scan. Output → S3 + CloudWatch; alarm/dashboard; Patch Install có kiểm soát (maintenance window); đưa EC2 + SSM vào IaC; rà soát bảo mật | Dashboard, alarm, compliance report, template mở rộng |
 | **4** | Kiểm thử tổng thể, tối ưu chi phí, dọn dẹp, báo cáo, demo | Kịch bản E2E; bảng chi phí thực tế; `05_cleanup_foundation.sh`; báo cáo cuối; video ≤ 10 phút | Báo cáo, sơ đồ, video demo, ảnh dọn dẹp |
 
 ## Quy trình mỗi buổi làm việc
@@ -28,3 +28,15 @@ Yêu cầu: tối thiểu **8 giờ/tuần**; mỗi tuần nộp worklog; Learne
 - [ ] Smoke test: 1 EC2 lên *Online* và nhận Run Command không SSH; đã terminate
 - [ ] Ảnh minh chứng đủ Account ID, Region, giờ trong `evidence/week1/`
 - [ ] Worklog tuần 1 + khai báo AI, đã push lên Git
+
+## Checklist nghiệm thu Tuần 2
+
+- [ ] Sơ đồ kiến trúc v2 + sơ đồ IAM-SSM (commit `[W2-01-src]`)
+- [ ] `iac/fleet.yaml` qua `cfn-lint`, stack `ssmfleet-fleet` CREATE_COMPLETE, 4 node Online
+- [ ] `07_verify_iam_ssm.sh`: 4 EC2 gắn `LabInstanceProfile`, IMDSv2, node Online
+- [ ] Session Manager: phiên Linux + Windows trên Console, không SSH/RDP
+- [ ] Fleet Manager: 4 managed node, node details
+- [ ] Run Command theo tag OS: 2 Linux + 2 Windows `Success`
+- [ ] `12_verify_week2.sh` toàn PASS; fleet đã `stop` cuối buổi
+- [ ] Ảnh trong `evidence/week2/`, mỗi phần việc một commit `[W2-0X-evidence]`
+- [ ] Báo cáo nêu **số giờ** (≥ 8) và **link commit từng phần việc**

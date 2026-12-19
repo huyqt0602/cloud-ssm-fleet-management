@@ -183,3 +183,12 @@ Thiết kế bucket `fleetlab-<MSSV>-<AccountId>` (tên bucket duy nhất toàn 
 6. AWS, *Amazon CloudWatch Logs User Guide*. https://docs.aws.amazon.com/cloudwatch/
 7. AWS, *AWS CloudFormation User Guide*. https://docs.aws.amazon.com/cloudformation/
 8. Huỳnh Xuân Phụng, Đề cương môn học Điện toán đám mây, ĐH Công nghệ Kỹ thuật TP.HCM.
+
+
+## 11. Bổ sung Tuần 2: Session Manager, Fleet Manager, instance profile
+
+- **Instance profile / IAM role:** EC2 không gắn role trực tiếp mà qua *instance profile*. SSM Agent lấy credentials tạm của role qua metadata (IMDSv2). Role cần quyền `ssm`, `ssmmessages`, `ec2messages` (tương đương `AmazonSSMManagedInstanceCore`). Learner Lab không cho tạo IAM nên dùng `LabInstanceProfile` có sẵn.
+- **Session Manager:** mở shell (bash/PowerShell) qua kênh WebSocket `ssmmessages`; không cần cổng 22/3389, key pair hay mật khẩu; có lịch sử phiên (`describe-sessions`), tùy chọn ghi log ra S3/CloudWatch (Tuần 3). CLI cần `session-manager-plugin`; `get-connection-status` cho biết node có thể mở phiên.
+- **Fleet Manager:** giao diện Console quan sát managed node (OS, phiên bản SSM Agent, IP, lần ping, tag) và công cụ trên node (file system, processes, services, event logs; Windows có thêm registry và remote desktop). Dữ liệu cùng nguồn với `describe-instance-information`.
+- **Run Command theo tag:** `Targets=tag:OS=Linux|Windows`, `MaxConcurrency`, `MaxErrors`; output ghi S3 và CloudWatch.
+- **AMI qua SSM Parameter công khai:** `/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64`, `/aws/service/ami-windows-latest/Windows_Server-2022-English-Full-Base`.

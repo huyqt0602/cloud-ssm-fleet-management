@@ -14,7 +14,13 @@ Mọi tài nguyên tạo ra (VPC, subnet, IGW, route table, Security Group, EC2,
 
 Đề tài yêu cầu bắt buộc `Project` và `Owner`; `Environment` được thêm theo thông lệ của môn học.
 
-Tag riêng cho Patch Manager (từ Tuần 2): `Patch Group` = `fleetlab-linux` hoặc `fleetlab-windows` (key có **dấu cách**, đúng chữ hoa/thường).
+Tag bổ sung cho EC2 (Tuần 2, gắn trong `iac/fleet.yaml`):
+
+| Tag key | Giá trị | Dùng để |
+| --- | --- | --- |
+| `Role` | `fleet-node` | script lọc đúng 4 máy của fleet (loại smoke test) |
+| `OS` | `Linux` / `Windows` | Run Command chọn máy theo tag (`Targets=tag:OS`) |
+| `Patch Group` | `fleetlab-dev` | liên kết với patch baseline ở Tuần 3 (key có **dấu cách**, đúng chữ hoa/thường) |
 
 ## 2. Cách gắn tag trong repo
 
