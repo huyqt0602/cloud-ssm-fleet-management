@@ -17,6 +17,6 @@
 | W2-05 | `05a_fleet_manager_script.png` | `09_check_fleet_manager.sh`: 4 node Online (5 PASS, 0 FAIL) |
 | | `05b_fleet_manager_nodes.png`, `05c_fleet_manager_node_details.png` | Console Fleet Manager: Managed nodes, Node details |
 | W2-06 | `06a_run_command_script_part1.png`, `06a_run_command_script_part2.png` | `10_run_command_by_tag.sh`: Linux 2/2 và Windows 2/2 Success (3 PASS, 0 FAIL) |
-| | `06b_run_command_console.png` | Run Command → Command history *(chụp bổ sung)* |
-| W2-07 | `07a_verify_week2.png` | `12_verify_week2.sh` *(chụp bổ sung)* |
+| | `06b_run_command_console.png` | Run Command → Command history |
+| W2-07 | `07a_verify_week2.png` | `12_verify_week2.sh` |
 | | `07b_fleet_stopped.png` | `11_fleet_power.sh stop`: 4 EC2 stopped (2 PASS, 0 FAIL) |
