@@ -11,6 +11,7 @@ Dự án môn **Điện toán đám mây** – đợt 2, HK1 2026–2027 · Nhó
 - 4 EC2 (2 Amazon Linux 2023 + 2 Windows Server) được quản lý bởi SSM
 - Custom SSM Document · State Manager association
 - Patch baseline + báo cáo compliance · Parameter Store cho cấu hình
+- CloudWatch alarm + dashboard · toàn bộ hạ tầng khai báo bằng CloudFormation
 
 ## 2. Tiến độ
 
@@ -18,7 +19,7 @@ Dự án môn **Điện toán đám mây** – đợt 2, HK1 2026–2027 · Nhó
 | :-: | --- | :-: |
 | 1 | Nghiên cứu dịch vụ, thiết kế kiến trúc, sơ đồ, nền tảng (VPC / LabRole / S3…), gắn tag | **Đã làm** |
 | 2 | Hoàn thiện sơ đồ, dựng 4 EC2, IAM Role/Instance Profile ↔ SSM, kiểm tra Session Manager & Fleet Manager, Run Command theo tag | **Đã làm** – xem [báo cáo tuần 2](docs/worklogs/week-02.md) và [minh chứng](evidence/week2/) |
-| 3 | Custom SSM Document, State Manager, Patch Manager (Scan), giám sát, IaC | Kế hoạch |
+| 3 | Custom SSM Document, State Manager, Patch Manager (Scan, Install), giám sát, IaC, sửa script 08 | **Đã làm** – xem [báo cáo tuần 3](docs/worklogs/week-03.md), [minh chứng](evidence/week3/) và [bảng commit](#kết-quả-và-commit-tuần-3) |
 | 4 | Kiểm thử tổng thể, tối ưu chi phí, dọn dẹp, báo cáo, demo | Kế hoạch |
 
 Chi tiết: [docs/plans/roadmap.md](docs/plans/roadmap.md)
@@ -35,7 +36,10 @@ Xem [thiết kế chi tiết](docs/architecture/architecture-design.md) và [lu�
 cloud-ssm-fleet-management/
 ├── iac/
 │   ├── foundation.yaml                # Tuần 1 – CloudFormation: VPC, subnet, IGW, SG, S3, Log Group, Parameter Store
-│   └── fleet.yaml                     # Tuần 2 – CloudFormation: 4 EC2 (2 AL2023 + 2 Windows) + LabInstanceProfile
+│   ├── fleet.yaml                     # Tuần 2 – CloudFormation: 4 EC2 (2 AL2023 + 2 Windows) + LabInstanceProfile
+│   ├── config-standard.yaml           # Tuần 3 – SSM Document + 2 State Manager association
+│   ├── patch.yaml                     # Tuần 3 – Patch baseline + Patch Group
+│   └── monitoring.yaml                # Tuần 3 – CloudWatch alarm + dashboard
 ├── scripts/                           # Chạy trong AWS CloudShell
 │   ├── lib.sh                         # Hàm dùng chung (đọc config, banner bằng chứng, tag)
 │   ├── 00_init_student_info.sh        # Điền tên/MSSV vào tài liệu + tạo config.env (chạy 1 lần)
@@ -51,15 +55,22 @@ cloud-ssm-fleet-management/
 │   ├── 10_run_command_by_tag.sh       # Tuần 2: Run Command theo tag OS
 │   ├── 11_fleet_power.sh              # Tuần 2: stop | start | status fleet (kiểm soát chi phí)
 │   ├── 12_verify_week2.sh             # Tuần 2: kiểm tra tổng PASS/FAIL
+│   ├── lib3.sh                        # Hàm dùng chung của Tuần 3
+│   ├── 13_deploy_config.sh            # Tuần 3: triển khai SSM Document + State Manager
+│   ├── 14_compliance_demo.sh          # Tuần 3: COMPLIANT → NON_COMPLIANT → COMPLIANT
+│   ├── 15_patch.sh                    # Tuần 3: deploy | scan | install canary/rest | report
+│   ├── 16_monitoring.sh               # Tuần 3: deploy | test | status
+│   ├── 17_diagnose_session.sh         # Tuần 3: đối chứng A/B lỗi Session Manager
+│   └── 18_verify_week3.sh             # Tuần 3: kiểm tra tổng PASS/FAIL
 ├── docs/
 │   ├── research/aws-services-study.md # Nghiên cứu dịch vụ
 │   ├── architecture/                  # Thiết kế + sơ đồ
 │   ├── guidelines/tagging-standards.md# Quy chuẩn tag & đặt tên
 │   ├── plans/roadmap.md               # Kế hoạch 4 tuần + checklist
 │   ├── study/oral-exam-notes.md       # Câu hỏi vấn đáp tự ôn
-│   ├── Bao cao tuan 1 - SSM Fleet.docx, Bao cao tuan 2 - SSM Fleet.docx   # Báo cáo Word nộp cho GVHD
+│   ├── Bao cao tuan 1 - SSM Fleet.docx, Bao cao tuan 2 - SSM Fleet.docx, Bao cao tuan 3 - SSM Fleet.docx   # Báo cáo Word nộp cho GVHD
 │   └── worklogs/                      # Worklog theo tuần (số giờ, sự cố) + khai báo AI
-├── evidence/week1/, evidence/week2/   # Ảnh minh chứng (Account ID, Region, giờ)
+├── evidence/week1/, week2/, week3/    # Ảnh minh chứng (Account ID, Region, giờ)
 ├── config.env.example
 └── README.md
 ```
@@ -121,6 +132,47 @@ Kiểm tra tĩnh template trước khi deploy (trên máy cá nhân): `pip insta
 
 Báo cáo, số giờ và minh chứng Tuần 2: [docs/worklogs/week-02.md](docs/worklogs/week-02.md).
 
+## 6c. Chạy Tuần 3 (AWS CloudShell, fleet đang chạy)
+
+```bash
+./scripts/11_fleet_power.sh start
+./scripts/13_deploy_config.sh          # SSM Document + State Manager
+./scripts/14_compliance_demo.sh        # chỉ chạy được ở phút 12–18 hoặc 42–48 của mỗi giờ
+./scripts/15_patch.sh deploy           # rồi: scan | install canary | install rest | report
+./scripts/16_monitoring.sh deploy      # rồi: test
+./scripts/17_diagnose_session.sh       # chẩn đoán lỗi script 08 của Tuần 2
+./scripts/08_check_session_manager.sh
+./scripts/18_verify_week3.sh
+./scripts/11_fleet_power.sh stop
+```
+
+`14_compliance_demo.sh` tránh lịch `rate(30 minutes)` đã quan sát (quanh phút :10 và :40). Nếu triển khai lại association thì mốc lịch có thể khác: đặt `SCHED_MINUTE=<phút>` hoặc `FORCE=1`.
+
+### Kết quả và commit Tuần 3
+
+| Mã việc | Phần việc | Kết quả | Mã nguồn | Chỉnh sửa | Minh chứng |
+| :-: | --- | --- | :-: | :-: | :-: |
+| W3-01 | SSM Document + Parameter Store | `13`: 3 PASS, 0 FAIL | [7dd354c](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/7dd354c943887dd6f71a82d399320a6086f5f63d) | – | [4be3c2f](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/4be3c2f492745079af75ed9d545f50a371dea96c) |
+| W3-02 | State Manager + compliance | `14`: 3 PASS, 0 FAIL | [d585fac](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/d585facfc6317825f6de8785b5cfa4ab42e0619c) | [8c1539c](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/8c1539c120a1e0f393b8936164d20260b84710fd) | [cc62993](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/cc62993384cdfa35e14a15632afdf6d7690d2c75) |
+| W3-03 | Patch Manager | Scan 4/4; Install 2 + 2 máy Success | [8e8156f](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/8e8156fc628f7fd553df3674fcb97d22a0b2fe8d) | – | [ad7ed42](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/ad7ed428a8a9fcad53a83ec9264f4b1f5ca156d8) |
+| W3-04 | CloudWatch alarm + dashboard | 7 alarm; kiểm thử chuyển ALARM | [040e89f](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/040e89f91ed3467e64959d80f8bb1b489c155ff6) | – | [59979b2](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/59979b2b381ffd98a6eb5b744efc12681ca676d2) |
+| W3-05 | Sửa script 08 | `08`: 8 PASS, 0 FAIL | [788b5be](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/788b5beeab7774fedd978a15390ebfe61ba9504a) | – | [2638700](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/263870092ad35ea88e209ff3ebc03455ae92706a) |
+| W3-06 | Kiểm tra tổng + chi phí | `18`: 14 PASS, 0 FAIL | [d275bf9](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/d275bf9fdc4ae161e29301936f0d77ff11a3e6f4) | [6a2e320](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/6a2e320703f5d727e0c777c29b42daad465004aa) | [90c5ec4](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/90c5ec49d196d8d0dfceab1a327fecfb14e35b88) |
+| W3-07 | Tài liệu, worklog, báo cáo | | [ĐIỀN: link commit W3-07 (tài liệu)] | | |
+
+Chi phí cả tài khoản từ 04/12 đến 25/12/2026 (gồm Tuần 1–3): **2,20 USD**.
+
+Tài liệu: [báo cáo Word](docs/Bao%20cao%20tuan%203%20-%20SSM%20Fleet.docx) · [worklog, số giờ, sự cố](docs/worklogs/week-03.md) · [minh chứng](evidence/week3/) · [khai báo AI](docs/worklogs/week-03-ai-declaration.md)
+
+### Cấu hình chuẩn được áp dụng
+
+| Hệ điều hành | File do Document quản lý | Nguồn giá trị |
+| --- | --- | --- |
+| Amazon Linux 2023 | `/etc/motd.d/90-fleetlab`, `/etc/fleetlab/app.conf` | `/fleetlab/dev/app/motd`, `/fleetlab/dev/app/log-level` |
+| Windows Server 2022 | `C:\ProgramData\fleetlab\motd.txt`, `C:\ProgramData\fleetlab\app.conf` | như trên |
+
+Patch baseline (phê duyệt sau 7 ngày): Amazon Linux lấy bản Security/Bugfix mức Critical, Important, Medium; Windows lấy CriticalUpdates/SecurityUpdates mức Critical, Important.
+
 ## 7. Làm việc với Git
 
 ```bash
@@ -131,7 +183,7 @@ git remote add origin https://github.com/huyqt0602/cloud-ssm-fleet-management.gi
 git push -u origin main
 ```
 
-Từ Tuần 2, **mỗi phần việc commit riêng** với tiền tố `[W2-0X-src|edit|evidence]` để báo cáo nêu link commit. Nên **commit nhỏ, đều, theo từng việc** (nghiên cứu → thiết kế → IaC → scripts → minh chứng → worklog) và push trong tuần làm việc; `config.env` đã nằm trong `.gitignore` nên không bị đẩy lên.
+Từ Tuần 2, **mỗi phần việc commit riêng** với tiền tố `[W2-0X-src|edit|evidence]` (Tuần 3: `[W3-0X-...]`) để báo cáo nêu link commit. Nên **commit nhỏ, đều, theo từng việc** (nghiên cứu → thiết kế → IaC → scripts → minh chứng → worklog) và push trong tuần làm việc; `config.env` đã nằm trong `.gitignore` nên không bị đẩy lên.
 
 ## 8. Tuân thủ ràng buộc đề tài
 
@@ -139,4 +191,4 @@ Region `us-east-1`/`us-west-2` · chỉ `LabRole`/`LabInstanceProfile` (không t
 
 ## 9. Khai báo sử dụng AI
 
-Có dùng LLM/AI hỗ trợ (tham khảo, sinh nháp tài liệu/code/script). Mọi tài nguyên được tự triển khai và chạy trên Learner Lab; xem [Tuần 1](docs/worklogs/week-01-ai-declaration.md) và [Tuần 2](docs/worklogs/week-02-ai-declaration.md).
+Có dùng LLM/AI hỗ trợ (tham khảo, sinh nháp tài liệu/code/script). Mọi tài nguyên được tự triển khai và chạy trên Learner Lab; xem [Tuần 1](docs/worklogs/week-01-ai-declaration.md), [Tuần 2](docs/worklogs/week-02-ai-declaration.md) và [Tuần 3](docs/worklogs/week-03-ai-declaration.md).

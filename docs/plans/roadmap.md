@@ -40,3 +40,15 @@ Yêu cầu: tối thiểu **8 giờ/tuần**; mỗi tuần nộp worklog; Learne
 - [ ] `12_verify_week2.sh` toàn PASS; fleet đã `stop` cuối buổi
 - [ ] Ảnh trong `evidence/week2/`, mỗi phần việc một commit `[W2-0X-evidence]`
 - [ ] Báo cáo nêu **số giờ** (≥ 8) và **link commit từng phần việc**
+
+
+## Checklist nghiệm thu Tuần 3
+
+- [x] SSM Document schema 2.2 đọc Parameter Store, 2 association theo lịch và theo tag
+- [x] Compliance: COMPLIANT → NON_COMPLIANT → COMPLIANT
+- [x] Patch baseline + Patch Group; Scan và Install có kiểm soát (canary)
+- [x] Output S3/CloudWatch, alarm và dashboard; EC2 + SSM trong IaC
+- [x] Tìm nguyên nhân và sửa script 08
+- [x] `18_verify_week3.sh` toàn PASS
+- [x] Ảnh và mã nguồn đã commit theo từng phần `[W3-0X-...]`
+- [x] Báo cáo có link commit từng phần việc
