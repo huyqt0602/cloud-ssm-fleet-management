@@ -45,17 +45,29 @@ if command -v session-manager-plugin >/dev/null; then
     OS="$(aws ec2 describe-tags --filters "Name=resource-id,Values=$id" "Name=key,Values=OS" --query 'Tags[0].Value' --output text)"
     if [[ "$OS" == "Windows" ]]; then
       PARAMS='{"command":["hostname; (Get-CimInstance Win32_OperatingSystem).Caption; whoami"]}'
+      EXPECT='ssm-user'
     else
-      PARAMS='{"command":["hostname; grep PRETTY_NAME /etc/os-release; whoami"]}'
+      # Agent tach chuoi bang shlex roi exec truc tiep (khong qua shell) => phai boc bash -c.
+      PARAMS="{\"command\":[\"bash -c 'hostname; grep PRETTY_NAME /etc/os-release; whoami'\"]}"
+      EXPECT='Amazon Linux 2023'
     fi
     echo "----- $NAME ($OS) -----"
-    if timeout 90 aws ssm start-session --target "$id" --document-name AWS-StartNonInteractiveCommand --parameters "$PARAMS"; then
-      pass "$NAME: phien Session Manager chay lenh thanh cong"
-    elif [[ "$OS" == "Windows" ]]; then
-      warn "$NAME: khong chay duoc tu CLI (bat thuong tren Windows) - mo phien PowerShell tren Console va chup anh"
+    OUT="$(mktemp)"; START=$SECONDS
+    set +e
+    timeout --foreground 90 aws ssm start-session --target "$id" \
+      --document-name AWS-StartNonInteractiveCommand --parameters "$PARAMS" 2>&1 | tee "$OUT"
+    RC=${PIPESTATUS[0]}
+    set -e
+    info "ma thoat=$RC, thoi gian=$((SECONDS - START))s"
+    # PASS chi khi output THAT co ket qua mong doi va khong co loi exec
+    if [[ $RC -eq 0 ]] && grep -q "$EXPECT" "$OUT" && ! grep -qE 'exec: |executable file not found' "$OUT"; then
+      pass "$NAME: output dung (co '$EXPECT')"
+    elif [[ $RC -eq 124 ]]; then
+      fail "$NAME: start-session bi timeout sau 90s"
     else
-      fail "$NAME: start-session that bai"
+      fail "$NAME: output khong dung mong doi (ma thoat $RC)"
     fi
+    rm -f "$OUT"
   done
 fi
 
