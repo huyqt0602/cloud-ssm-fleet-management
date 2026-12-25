@@ -1,0 +1,58 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  [Tuan 3] Patch Manager: patch baseline rieng cho Amazon Linux 2023 va Windows Server,
+  gan voi may qua tag "Patch Group".
+
+Parameters:
+  NamePrefix: { Type: String, Default: fleetlab }
+  ProjectTag: { Type: String, Default: SSMFleet }
+  OwnerTag:
+    Type: String
+    AllowedPattern: '^[0-9]{6,12}$'
+  EnvironmentTag: { Type: String, Default: Development }
+  PatchGroup: { Type: String, Default: fleetlab-dev }
+
+Resources:
+  LinuxBaseline:
+    Type: AWS::SSM::PatchBaseline
+    Properties:
+      Name: !Sub '${NamePrefix}-al2023-baseline'
+      OperatingSystem: AMAZON_LINUX_2023
+      Description: Security/Bugfix (Critical, Important, Medium), phe duyet sau 7 ngay.
+      PatchGroups: [!Ref PatchGroup]
+      ApprovalRules:
+        PatchRules:
+          - ApproveAfterDays: 7
+            ComplianceLevel: HIGH
+            PatchFilterGroup:
+              PatchFilters:
+                - { Key: CLASSIFICATION, Values: [Security, Bugfix] }
+                - { Key: SEVERITY, Values: [Critical, Important, Medium] }
+      Tags:
+        - { Key: Project, Value: !Ref ProjectTag }
+        - { Key: Owner, Value: !Ref OwnerTag }
+        - { Key: Environment, Value: !Ref EnvironmentTag }
+
+  WindowsBaseline:
+    Type: AWS::SSM::PatchBaseline
+    Properties:
+      Name: !Sub '${NamePrefix}-windows-baseline'
+      OperatingSystem: WINDOWS
+      Description: Critical/Security updates (MSRC Critical, Important), phe duyet sau 7 ngay.
+      PatchGroups: [!Ref PatchGroup]
+      ApprovalRules:
+        PatchRules:
+          - ApproveAfterDays: 7
+            ComplianceLevel: HIGH
+            PatchFilterGroup:
+              PatchFilters:
+                - { Key: CLASSIFICATION, Values: [CriticalUpdates, SecurityUpdates] }
+                - { Key: MSRC_SEVERITY, Values: [Critical, Important] }
+      Tags:
+        - { Key: Project, Value: !Ref ProjectTag }
+        - { Key: Owner, Value: !Ref OwnerTag }
+        - { Key: Environment, Value: !Ref EnvironmentTag }
+
+Outputs:
+  LinuxBaselineId: { Value: !Ref LinuxBaseline }
+  WindowsBaselineId: { Value: !Ref WindowsBaseline }
