@@ -1,0 +1,155 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  [Tuan 3] Custom SSM Document (schema 2.2) + State Manager association theo lich va theo tag.
+  Gia tri cau hinh mong muon doc tu Parameter Store (tao o stack foundation). Khong tao IAM.
+
+Parameters:
+  NamePrefix: { Type: String, Default: fleetlab }
+  ProjectTag: { Type: String, Default: SSMFleet }
+  OwnerTag:
+    Type: String
+    AllowedPattern: '^[0-9]{6,12}$'
+  EnvironmentTag: { Type: String, Default: Development }
+  ArtifactBucketName: { Type: String }
+  Schedule:
+    Type: String
+    Default: rate(30 minutes)
+    Description: 30 phut la chu ky rate ngan nhat cua State Manager.
+
+Resources:
+  StandardConfigDocument:
+    Type: AWS::SSM::Document
+    Properties:
+      Name: !Sub '${NamePrefix}-standard-config'
+      DocumentType: Command
+      DocumentFormat: YAML
+      TargetType: /AWS::EC2::Instance
+      UpdateMethod: NewVersion
+      Tags:
+        - { Key: Project, Value: !Ref ProjectTag }
+        - { Key: Owner, Value: !Ref OwnerTag }
+        - { Key: Environment, Value: !Ref EnvironmentTag }
+      Content:
+        schemaVersion: '2.2'
+        description: Cau hinh chuan cho fleet Linux va Windows (Enforce = sua, Audit = chi kiem tra).
+        parameters:
+          mode:
+            type: String
+            default: Enforce
+            allowedValues: [Enforce, Audit]
+          motd:
+            type: String
+            default: !Sub '{{ssm:/${NamePrefix}/dev/app/motd}}'
+          logLevel:
+            type: String
+            default: !Sub '{{ssm:/${NamePrefix}/dev/app/log-level}}'
+        mainSteps:
+          - action: aws:runShellScript
+            name: ConfigureLinux
+            precondition:
+              StringEquals: [platformType, Linux]
+            inputs:
+              timeoutSeconds: '120'
+              runCommand:
+                - MODE='{{ mode }}'
+                - |
+                  WANT_MOTD=$(cat <<'FLEET_EOF'
+                  {{ motd }}
+                  FLEET_EOF
+                  )
+                - |
+                  WANT_LEVEL=$(cat <<'FLEET_EOF'
+                  {{ logLevel }}
+                  FLEET_EOF
+                  )
+                - |
+                  DRIFT=0
+                  check() { # $1=file $2=noi dung mong muon
+                    if [ -f "$1" ] && [ "$(cat "$1")" = "$2" ]; then
+                      echo "OK      $1"
+                    elif [ "$MODE" = "Enforce" ]; then
+                      mkdir -p "$(dirname "$1")"
+                      printf '%s\n' "$2" > "$1"
+                      chmod 0644 "$1"
+                      echo "CHANGED $1"
+                    else
+                      echo "DRIFT   $1"
+                      DRIFT=1
+                    fi
+                  }
+                  check /etc/motd.d/90-fleetlab "$WANT_MOTD"
+                  check /etc/fleetlab/app.conf "LOG_LEVEL=$WANT_LEVEL"
+                  if [ "$DRIFT" -eq 1 ]; then echo "RESULT: NON_COMPLIANT"; exit 1; fi
+                  echo "RESULT: COMPLIANT"
+          - action: aws:runPowerShellScript
+            name: ConfigureWindows
+            precondition:
+              StringEquals: [platformType, Windows]
+            inputs:
+              timeoutSeconds: '180'
+              runCommand:
+                - $mode = '{{ mode }}'
+                - |
+                  $wantMotd = @'
+                  {{ motd }}
+                  '@
+                - |
+                  $wantLevel = @'
+                  {{ logLevel }}
+                  '@
+                - |
+                  $script:drift = $false
+                  function Check-File($path, $want) {
+                    $now = if (Test-Path $path) { (Get-Content -Raw $path).TrimEnd() } else { $null }
+                    if ($now -ceq $want) { Write-Output "OK      $path" }
+                    elseif ($mode -eq 'Enforce') {
+                      New-Item -ItemType Directory -Force -Path (Split-Path $path) | Out-Null
+                      Set-Content -Path $path -Value $want -Encoding ASCII
+                      Write-Output "CHANGED $path"
+                    } else { Write-Output "DRIFT   $path"; $script:drift = $true }
+                  }
+                  Check-File 'C:\ProgramData\fleetlab\motd.txt' $wantMotd
+                  Check-File 'C:\ProgramData\fleetlab\app.conf' "LOG_LEVEL=$wantLevel"
+                  if ($script:drift) { Write-Output 'RESULT: NON_COMPLIANT'; exit 1 }
+                  Write-Output 'RESULT: COMPLIANT'
+
+  EnforceAssociation:
+    Type: AWS::SSM::Association
+    Properties:
+      AssociationName: !Sub '${NamePrefix}-enforce'
+      Name: !Ref StandardConfigDocument
+      DocumentVersion: '$LATEST'
+      Targets:
+        - { Key: 'tag:Project', Values: [!Ref ProjectTag] }
+      Parameters: { mode: [Enforce] }
+      ScheduleExpression: !Ref Schedule
+      ComplianceSeverity: HIGH
+      MaxConcurrency: '2'
+      MaxErrors: '1'
+      OutputLocation:
+        S3Location:
+          OutputS3BucketName: !Ref ArtifactBucketName
+          OutputS3KeyPrefix: run-command-output/week3/enforce
+
+  AuditAssociation:
+    Type: AWS::SSM::Association
+    Properties:
+      AssociationName: !Sub '${NamePrefix}-audit'
+      Name: !Ref StandardConfigDocument
+      DocumentVersion: '$LATEST'
+      Targets:
+        - { Key: 'tag:Project', Values: [!Ref ProjectTag] }
+      Parameters: { mode: [Audit] }
+      ScheduleExpression: !Ref Schedule
+      ComplianceSeverity: HIGH
+      MaxConcurrency: '4'
+      MaxErrors: '100%'
+      OutputLocation:
+        S3Location:
+          OutputS3BucketName: !Ref ArtifactBucketName
+          OutputS3KeyPrefix: run-command-output/week3/audit
+
+Outputs:
+  DocumentName: { Value: !Ref StandardConfigDocument }
+  EnforceAssociationId: { Value: !Ref EnforceAssociation }
+  AuditAssociationId: { Value: !Ref AuditAssociation }
