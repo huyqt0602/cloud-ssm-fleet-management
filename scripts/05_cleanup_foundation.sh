@@ -13,6 +13,15 @@ fi
 log "Banner bang chung"
 evidence_banner
 
+log "0a. Xoa cac stack Tuan 3 (monitoring, patch, config)"
+for s in ssmfleet-monitoring ssmfleet-patch ssmfleet-config; do
+  if aws cloudformation describe-stacks --stack-name "$s" >/dev/null 2>&1; then
+    aws cloudformation delete-stack --stack-name "$s"
+    aws cloudformation wait stack-delete-complete --stack-name "$s"
+    pass "Da xoa stack $s"
+  fi
+done
+
 log "0. Xoa stack fleet (4 EC2): $FLEET_STACK_NAME"
 if aws cloudformation describe-stacks --stack-name "$FLEET_STACK_NAME" >/dev/null 2>&1; then
   aws cloudformation delete-stack --stack-name "$FLEET_STACK_NAME"
