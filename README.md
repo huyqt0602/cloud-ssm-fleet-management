@@ -15,12 +15,12 @@ Dự án môn **Điện toán đám mây** – đợt 2, HK1 2026–2027 · Nhó
 
 ## 2. Tiến độ
 
-| Tuần | Nội dung | Trạng thái |
-| :-: | --- | :-: |
-| 1 | Nghiên cứu dịch vụ, thiết kế kiến trúc, sơ đồ, nền tảng (VPC / LabRole / S3…), gắn tag | **Đã làm** |
-| 2 | Hoàn thiện sơ đồ, dựng 4 EC2, IAM Role/Instance Profile ↔ SSM, kiểm tra Session Manager & Fleet Manager, Run Command theo tag | **Đã làm** – xem [báo cáo tuần 2](docs/worklogs/week-02.md) và [minh chứng](evidence/week2/) |
-| 3 | Custom SSM Document, State Manager, Patch Manager (Scan, Install), giám sát, IaC, sửa script 08 | **Đã làm** – xem [báo cáo tuần 3](docs/worklogs/week-03.md), [minh chứng](evidence/week3/) và [bảng commit](#kết-quả-và-commit-tuần-3) |
-| 4 | Kiểm thử tổng thể, tối ưu chi phí, dọn dẹp, báo cáo, demo | Kế hoạch |
+| Tuần | Nội dung                                                                                                                      |                                                               Trạng thái                                                               |
+| :--: | ----------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------: |
+|  1   | Nghiên cứu dịch vụ, thiết kế kiến trúc, sơ đồ, nền tảng (VPC / LabRole / S3…), gắn tag                                        |                                                               **Đã làm**                                                               |
+|  2   | Hoàn thiện sơ đồ, dựng 4 EC2, IAM Role/Instance Profile ↔ SSM, kiểm tra Session Manager & Fleet Manager, Run Command theo tag |                      **Đã làm** – xem [báo cáo tuần 2](docs/worklogs/week-02.md) và [minh chứng](evidence/week2/)                      |
+|  3   | Custom SSM Document, State Manager, Patch Manager (Scan, Install), giám sát, IaC, sửa script 08                               | **Đã làm** – xem [báo cáo tuần 3](docs/worklogs/week-03.md), [minh chứng](evidence/week3/) và [bảng commit](#kết-quả-và-commit-tuần-3) |
+|  4   | Kiểm thử tổng thể, tối ưu chi phí, dọn dẹp, báo cáo, demo                                                                     |                                                                Kế hoạch                                                                |
 
 Chi tiết: [docs/plans/roadmap.md](docs/plans/roadmap.md)
 
@@ -77,10 +77,10 @@ cloud-ssm-fleet-management/
 
 ## 5. Tag bắt buộc
 
-| Key | Value |
-| --- | --- |
-| `Project` | `SSMFleet` |
-| `Owner` | `24110229` |
+| Key           | Value         |
+| ------------- | ------------- |
+| `Project`     | `SSMFleet`    |
+| `Owner`       | `24110229`    |
 | `Environment` | `Development` |
 
 Chi tiết: [docs/guidelines/tagging-standards.md](docs/guidelines/tagging-standards.md)
@@ -92,7 +92,7 @@ Chi tiết: [docs/guidelines/tagging-standards.md](docs/guidelines/tagging-stand
 git clone https://github.com/<github-user-cua-ban>/cloud-ssm-fleet-management.git
 cd cloud-ssm-fleet-management
 
-# 1) Điền thông tin cá nhân một lần 
+# 1) Điền thông tin cá nhân một lần
 ./scripts/00_init_student_info.sh "Trương Quang Huy" 24110229 huyqt0602
 
 # 2) Kiểm tra điều kiện Learner Lab  → chụp ảnh
@@ -150,15 +150,16 @@ Báo cáo, số giờ và minh chứng Tuần 2: [docs/worklogs/week-02.md](docs
 
 ### Kết quả và commit Tuần 3
 
-| Mã việc | Phần việc | Kết quả | Mã nguồn | Chỉnh sửa | Minh chứng |
-| :-: | --- | --- | :-: | :-: | :-: |
-| W3-01 | SSM Document + Parameter Store | `13`: 3 PASS, 0 FAIL | [7dd354c](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/7dd354c943887dd6f71a82d399320a6086f5f63d) | – | [4be3c2f](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/4be3c2f492745079af75ed9d545f50a371dea96c) |
-| W3-02 | State Manager + compliance | `14`: 3 PASS, 0 FAIL | [d585fac](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/d585facfc6317825f6de8785b5cfa4ab42e0619c) | [8c1539c](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/8c1539c120a1e0f393b8936164d20260b84710fd) | [cc62993](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/cc62993384cdfa35e14a15632afdf6d7690d2c75) |
-| W3-03 | Patch Manager | Scan 4/4; Install 2 + 2 máy Success | [8e8156f](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/8e8156fc628f7fd553df3674fcb97d22a0b2fe8d) | – | [ad7ed42](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/ad7ed428a8a9fcad53a83ec9264f4b1f5ca156d8) |
-| W3-04 | CloudWatch alarm + dashboard | 7 alarm; kiểm thử chuyển ALARM | [040e89f](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/040e89f91ed3467e64959d80f8bb1b489c155ff6) | – | [59979b2](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/59979b2b381ffd98a6eb5b744efc12681ca676d2) |
-| W3-05 | Sửa script 08 | `08`: 8 PASS, 0 FAIL | [788b5be](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/788b5beeab7774fedd978a15390ebfe61ba9504a) | – | [2638700](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/263870092ad35ea88e209ff3ebc03455ae92706a) |
-| W3-06 | Kiểm tra tổng + chi phí | `18`: 14 PASS, 0 FAIL | [d275bf9](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/d275bf9fdc4ae161e29301936f0d77ff11a3e6f4) | [6a2e320](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/6a2e320703f5d727e0c777c29b42daad465004aa) | [90c5ec4](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/90c5ec49d196d8d0dfceab1a327fecfb14e35b88) |
-| W3-07 | Tài liệu, worklog, báo cáo | | [ĐIỀN: link commit W3-07 (tài liệu)] | | |
+| Mã việc | Phần việc                      | Kết quả                             |                                                      Mã nguồn                                                      |                                                     Chỉnh sửa                                                      |                                                     Minh chứng                                                     |
+| :-----: | ------------------------------ | ----------------------------------- | :----------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------: |
+|  W3-01  | SSM Document + Parameter Store | `13`: 3 PASS, 0 FAIL                | [7dd354c](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/7dd354c943887dd6f71a82d399320a6086f5f63d) |                                                         –                                                          | [4be3c2f](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/4be3c2f492745079af75ed9d545f50a371dea96c) |
+|  W3-02  | State Manager + compliance     | `14`: 3 PASS, 0 FAIL                | [d585fac](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/d585facfc6317825f6de8785b5cfa4ab42e0619c) | [8c1539c](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/8c1539c120a1e0f393b8936164d20260b84710fd) | [cc62993](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/cc62993384cdfa35e14a15632afdf6d7690d2c75) |
+|  W3-03  | Patch Manager                  | Scan 4/4; Install 2 + 2 máy Success | [8e8156f](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/8e8156fc628f7fd553df3674fcb97d22a0b2fe8d) |                                                         –                                                          | [ad7ed42](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/ad7ed428a8a9fcad53a83ec9264f4b1f5ca156d8) |
+|  W3-04  | CloudWatch alarm + dashboard   | 7 alarm; kiểm thử chuyển ALARM      | [040e89f](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/040e89f91ed3467e64959d80f8bb1b489c155ff6) |                                                         –                                                          | [59979b2](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/59979b2b381ffd98a6eb5b744efc12681ca676d2) |
+|  W3-05  | Sửa script 08                  | `08`: 8 PASS, 0 FAIL                | [788b5be](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/788b5beeab7774fedd978a15390ebfe61ba9504a) |                                                         –                                                          | [2638700](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/263870092ad35ea88e209ff3ebc03455ae92706a) |
+|  W3-06  | Kiểm tra tổng + chi phí        | `18`: 14 PASS, 0 FAIL               | [d275bf9](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/d275bf9fdc4ae161e29301936f0d77ff11a3e6f4) | [6a2e320](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/6a2e320703f5d727e0c777c29b42daad465004aa) | [90c5ec4](https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/90c5ec49d196d8d0dfceab1a327fecfb14e35b88) |
+|  W3-07  | Tài liệu, worklog, báo cáo     |                                     |      https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/01a1614b519d335a6dcc29e1f5cd64ecbd1f671e       |
+|         |                                |
 
 Chi phí cả tài khoản từ 04/12 đến 25/12/2026 (gồm Tuần 1–3): **2,20 USD**.
 
@@ -166,10 +167,10 @@ Tài liệu: [báo cáo Word](docs/Bao%20cao%20tuan%203%20-%20SSM%20Fleet.docx) 
 
 ### Cấu hình chuẩn được áp dụng
 
-| Hệ điều hành | File do Document quản lý | Nguồn giá trị |
-| --- | --- | --- |
-| Amazon Linux 2023 | `/etc/motd.d/90-fleetlab`, `/etc/fleetlab/app.conf` | `/fleetlab/dev/app/motd`, `/fleetlab/dev/app/log-level` |
-| Windows Server 2022 | `C:\ProgramData\fleetlab\motd.txt`, `C:\ProgramData\fleetlab\app.conf` | như trên |
+| Hệ điều hành        | File do Document quản lý                                               | Nguồn giá trị                                           |
+| ------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------- |
+| Amazon Linux 2023   | `/etc/motd.d/90-fleetlab`, `/etc/fleetlab/app.conf`                    | `/fleetlab/dev/app/motd`, `/fleetlab/dev/app/log-level` |
+| Windows Server 2022 | `C:\ProgramData\fleetlab\motd.txt`, `C:\ProgramData\fleetlab\app.conf` | như trên                                                |
 
 Patch baseline (phê duyệt sau 7 ngày): Amazon Linux lấy bản Security/Bugfix mức Critical, Important, Medium; Windows lấy CriticalUpdates/SecurityUpdates mức Critical, Important.
 

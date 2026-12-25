@@ -104,15 +104,15 @@ Cuối tuần, em kiểm tra lại toàn bộ các thành phần bằng một sc
 
 Theo Cost Explorer trong giai đoạn 04/12 đến 25/12/2026, tổng chi phí là 2,20 USD trên 17 dịch vụ. Con số này tính cho cả tài khoản, gồm cả Tuần 1 và Tuần 2, và có thể chưa cập nhật đủ ngày 25/12.
 
-| Nhóm dịch vụ | Chi phí (USD) | Tỷ lệ |
-| --- | :-: | :-: |
-| EC2-Other | 1,23 | 56% |
-| EC2-Instances | 0,81 | 37% |
-| VPC | 0,12 | 5% |
-| CloudWatch | 0,03 | 1% |
-| Service Catalog | 0,01 | < 1% |
-| Còn lại (S3, Secrets Manager, KMS…) | 0,00 | 0% |
-| Tổng | 2,20 | 100% |
+| Nhóm dịch vụ                        | Chi phí (USD) | Tỷ lệ |
+| ----------------------------------- | :-----------: | :---: |
+| EC2-Other                           |     1,23      |  56%  |
+| EC2-Instances                       |     0,81      |  37%  |
+| VPC                                 |     0,12      |  5%   |
+| CloudWatch                          |     0,03      |  1%   |
+| Service Catalog                     |     0,01      | < 1%  |
+| Còn lại (S3, Secrets Manager, KMS…) |     0,00      |  0%   |
+| Tổng                                |     2,20      | 100%  |
 
 Hai nhóm EC2 chiếm khoảng 93% tổng chi phí. Việc dừng máy chỉ ngừng tính tiền giờ chạy, còn 76 GB ổ đĩa EBS vẫn bị tính phí cho đến khi xóa stack fleet. Vì vậy cuối đợt em sẽ chạy script dọn dẹp. Em chưa tách theo Usage type nên chưa rõ chi tiết của nhóm EC2-Other.
 
@@ -129,29 +129,29 @@ Hai nhóm EC2 chiếm khoảng 93% tổng chi phí. Việc dừng máy chỉ ng�
 - Cập nhật README, roadmap, README của `scripts/` và `evidence/week3/`.
 - Viết worklog, báo cáo Word và khai báo AI.
 
-**Commit tài liệu:** [ĐIỀN: link commit W3-07 (tài liệu)]
+**Commit tài liệu:** https://github.com/huyqt0602/cloud-ssm-fleet-management/commit/01a1614b519d335a6dcc29e1f5cd64ecbd1f671e
 
 ## Số giờ thực hiện
 
-| Ngày | Mã việc | Số giờ | Nội dung |
-| :-: | :-: | :-: | --- |
-| 24/12 | W3-01 | 1 | Viết Document, khai báo Parameter Store, triển khai và chụp minh chứng |
-| 25/12 | W3-02 | 1 | Kiểm tra compliance với State Manager |
-| 24/12 | W3-03 | 1 | Tạo patch baseline, Scan, Install và xem compliance |
-| 24/12 | W3-04 | 1 | Tạo alarm, dashboard và kiểm thử cảnh báo |
-| 24/12 | W3-05 | 1 | Tìm nguyên nhân và sửa script 08 |
-| 24/12 | W3-06 | 2 | Kiểm tra tổng thể, dọn dẹp và xem chi phí |
-| 25/12 | W3-07 | 2 | Viết worklog, báo cáo, commit và push Git |
-| | | **9** | **Tổng (yêu cầu ≥ 8 giờ/tuần)** |
+| Ngày  | Mã việc | Số giờ | Nội dung                                                               |
+| :---: | :-----: | :----: | ---------------------------------------------------------------------- |
+| 24/12 |  W3-01  |   1    | Viết Document, khai báo Parameter Store, triển khai và chụp minh chứng |
+| 25/12 |  W3-02  |   1    | Kiểm tra compliance với State Manager                                  |
+| 24/12 |  W3-03  |   1    | Tạo patch baseline, Scan, Install và xem compliance                    |
+| 24/12 |  W3-04  |   1    | Tạo alarm, dashboard và kiểm thử cảnh báo                              |
+| 24/12 |  W3-05  |   1    | Tìm nguyên nhân và sửa script 08                                       |
+| 24/12 |  W3-06  |   2    | Kiểm tra tổng thể, dọn dẹp và xem chi phí                              |
+| 25/12 |  W3-07  |   2    | Viết worklog, báo cáo, commit và push Git                              |
+|       |         | **9**  | **Tổng (yêu cầu ≥ 8 giờ/tuần)**                                        |
 
 ## Sự cố gặp phải và cách xử lý
 
-| Sự cố | Nguyên nhân | Cách xử lý |
-| --- | --- | --- |
-| Script 08 ở Tuần 2 mở 4 phiên nhưng không trả về kết quả. | Lệnh timeout ngắt phiên sau 90 giây. Đối chứng cho thấy thiếu `--foreground` thì treo cả 3 lần. | Dùng timeout `--foreground` và in mã thoát, thời gian của từng phiên. |
-| Script báo PASS dù phiên in lỗi exec: "hostname;". | Lệnh không chạy qua shell, còn script chỉ kiểm tra việc mở và đóng phiên. | Bọc lệnh bằng `bash -c` và đối chiếu với output thực. |
-| Script 14 báo FAIL ở hai lần chạy đầu (24/12 và 25/12). | Compliance cập nhật trễ. Lần 25/12, lịch tự chạy lúc 03:10 UTC còn sửa mất sai lệch trước khi kịp kiểm tra. Nguyên nhân lần 24/12 em suy đoán là do trễ. | Tăng thời gian chờ lên khoảng 10 phút, hiện tiến độ và chỉ chạy ngay sau một lần chạy theo lịch. Chạy lại đạt 3 PASS. |
-| Script 18 in thông báo Broken pipe. | Lệnh head đóng đường ống khi aws s3 ls còn đang ghi. | Đổi sang `list-objects-v2` với `--max-items 1`. |
+| Sự cố                                                     | Nguyên nhân                                                                                                                                              | Cách xử lý                                                                                                            |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Script 08 ở Tuần 2 mở 4 phiên nhưng không trả về kết quả. | Lệnh timeout ngắt phiên sau 90 giây. Đối chứng cho thấy thiếu `--foreground` thì treo cả 3 lần.                                                          | Dùng timeout `--foreground` và in mã thoát, thời gian của từng phiên.                                                 |
+| Script báo PASS dù phiên in lỗi exec: "hostname;".        | Lệnh không chạy qua shell, còn script chỉ kiểm tra việc mở và đóng phiên.                                                                                | Bọc lệnh bằng `bash -c` và đối chiếu với output thực.                                                                 |
+| Script 14 báo FAIL ở hai lần chạy đầu (24/12 và 25/12).   | Compliance cập nhật trễ. Lần 25/12, lịch tự chạy lúc 03:10 UTC còn sửa mất sai lệch trước khi kịp kiểm tra. Nguyên nhân lần 24/12 em suy đoán là do trễ. | Tăng thời gian chờ lên khoảng 10 phút, hiện tiến độ và chỉ chạy ngay sau một lần chạy theo lịch. Chạy lại đạt 3 PASS. |
+| Script 18 in thông báo Broken pipe.                       | Lệnh head đóng đường ống khi aws s3 ls còn đang ghi.                                                                                                     | Đổi sang `list-objects-v2` với `--max-items 1`.                                                                       |
 
 ## Kế hoạch tuần 4
 
@@ -164,12 +164,12 @@ Hai nhóm EC2 chiếm khoảng 93% tổng chi phí. Việc dừng máy chỉ ng�
 
 Em có sử dụng Claude (Anthropic), model Claude Sonnet 5.6, trong quá trình làm Tuần 3.
 
-| Hạng mục công việc | Công cụ AI | Nội dung yêu cầu (tóm tắt) | Em kiểm tra và điều chỉnh |
-| --- | --- | --- | --- |
-| Template CloudFormation (Document, patch, giám sát) | Claude Sonnet 5.6 | Làm Tuần 3 theo nhận xét của thầy. | Tự triển khai trên Learner Lab, kiểm tra trên Console và bằng script 18. |
-| Script 13 đến 18 | Claude Sonnet 5.6 | Viết script triển khai, kiểm thử và hướng dẫn cách chạy. | Tự chạy trên CloudShell, đối chiếu output và chụp minh chứng. |
-| Tìm lỗi và sửa script 08, 14, 18 | Claude Sonnet 5.6 | Gửi ảnh output khi script bị lỗi và hỏi cách xử lý. | Chạy lại nhiều lần, gửi lịch sử association để xác định nguyên nhân. |
-| Báo cáo, worklog, README | Claude Sonnet 5.6 | Viết nháp, phân tích ảnh minh chứng, bổ sung kết quả, nhận xét và chỉnh cách diễn đạt. | Cung cấp số liệu và ảnh, điền link commit, chỉnh sửa và commit. |
+| Hạng mục công việc                                  | Công cụ AI        | Nội dung yêu cầu (tóm tắt)                                                             | Em kiểm tra và điều chỉnh                                                |
+| --------------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Template CloudFormation (Document, patch, giám sát) | Claude Sonnet 5.6 | Làm Tuần 3 theo nhận xét của thầy.                                                     | Tự triển khai trên Learner Lab, kiểm tra trên Console và bằng script 18. |
+| Script 13 đến 18                                    | Claude Sonnet 5.6 | Viết script triển khai, kiểm thử và hướng dẫn cách chạy.                               | Tự chạy trên CloudShell, đối chiếu output và chụp minh chứng.            |
+| Tìm lỗi và sửa script 08, 14, 18                    | Claude Sonnet 5.6 | Gửi ảnh output khi script bị lỗi và hỏi cách xử lý.                                    | Chạy lại nhiều lần, gửi lịch sử association để xác định nguyên nhân.     |
+| Báo cáo, worklog, README                            | Claude Sonnet 5.6 | Viết nháp, phân tích ảnh minh chứng, bổ sung kết quả, nhận xét và chỉnh cách diễn đạt. | Cung cấp số liệu và ảnh, điền link commit, chỉnh sửa và commit.          |
 
 Chi tiết: [week-03-ai-declaration.md](week-03-ai-declaration.md)
 
