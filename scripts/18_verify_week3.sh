@@ -31,5 +31,6 @@ log "4. Giam sat"
 check "So alarm" "$(aws cloudwatch describe-alarms --alarm-name-prefix "$NAME_PREFIX-" --query 'length(MetricAlarms)' --output text)" 7
 aws cloudwatch get-dashboard --dashboard-name "$NAME_PREFIX-fleet" >/dev/null && pass "Dashboard $NAME_PREFIX-fleet ton tai" || fail "Khong co dashboard"
 BUCKET="$(stack_output ArtifactBucketName)"
-[[ -n "$(aws s3 ls "s3://$BUCKET/run-command-output/week3/" --recursive | head -1)" ]] && pass "Co output tren S3 (week3)" || fail "Chua co output S3 week3"
+N_S3="$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix run-command-output/week3/ --max-items 1 --query 'length(Contents || `[]`)' --output text | head -n 1)"
+[[ "$N_S3" != "0" && "$N_S3" != "None" ]] && pass "Co output tren S3 (week3)" || fail "Chua co output S3 week3"
 summary_and_exit
